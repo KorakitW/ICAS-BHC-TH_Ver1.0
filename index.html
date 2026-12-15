@@ -1,2956 +1,365 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ระบบบันทึกและติดตามภาระงาน (Task Management System) - บุษย์พิณทอง</title>
+  <link rel="apple-touch-icon" type="image/png"
+    href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js"></script>
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.min.css" rel="stylesheet">
 
-  <!-- Modern Libraries -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+  <meta name="apple-mobile-web-app-title" content="CodePen">
+  <title>ระบบลงชื่อเข้าสอบประจำกลางภาคต้น 2567</title>
+  <link href="https://fonts.googleapis.com/css?family=Prompt" rel="stylesheet">
 
-  <!-- DataTables -->
-  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
-  <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
-  <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-  <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
-  <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
-  <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+  <?!=include ('css') ?>
 
   <style>
-    :root {
-      --navy-dark: #07172e;
-      --navy-primary: #0a2447;
-      --teal-primary: #0b7d72;
-      --teal-dark: #0c5c59;
-      --teal-light: #e6f4f2;
-      --surface-bg: #eef2f6;
-      --card-bg: #ffffff;
-      --border-color: #d8e1eb;
-      --dark-text: #162233;
-      --gray-text: #5a687a;
-      --success: #0e8a5f;
-      --warning: #d9820b;
-      --danger: #c92a2a;
-      --card-shadow: 0 4px 16px rgba(13, 42, 86, 0.06);
-      --transition: all 0.25s ease;
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Kanit', sans-serif;
-      background-color: var(--surface-bg);
-      color: var(--dark-text);
-      line-height: 1.55;
-      margin: 0;
-      padding: 0;
-    }
-
-    .app-container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 18px 20px 32px;
-    }
-
-    /* Header Styles */
-    .app-header {
-      position: relative;
-      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-primary) 42%, var(--teal-dark) 78%, var(--teal-primary) 100%);
-      border-radius: 14px;
-      padding: 14px 22px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      box-shadow: 0 8px 24px rgba(7, 23, 46, 0.2);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .header-brand-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-shrink: 0;
-    }
-
-    /* Logo BPT Style */
-    .brand-badge {
-      background: #ffffff;
-      font-weight: 700;
-      font-size: 21px;
-      letter-spacing: -0.2px;
-      padding: 8px 16px;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1;
-      min-width: 72px;
-      user-select: none;
-      position: relative;
-      overflow: hidden;
-      animation: bptFormalFloat 6s ease-in-out infinite;
-      will-change: transform, box-shadow;
-    }
-
-    .brand-badge::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -130%;
-      width: 65%;
-      height: 100%;
-      background: linear-gradient(
-        115deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.55) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
-      transform: skewX(-20deg);
-      animation: bptSheenSweep 6s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .brand-badge:hover {
-      animation-play-state: paused;
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
-    }
-
-    @keyframes bptFormalFloat {
-      0%, 100% {
-        transform: translateY(0);
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
-      }
-      50% {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 15px rgba(15, 118, 110, 0.25);
-      }
-    }
-
-    @keyframes bptSheenSweep {
-      0%, 68% {
-        left: -130%;
-        opacity: 0;
-      }
-      76% {
-        opacity: 1;
-      }
-      92%, 100% {
-        left: 150%;
-        opacity: 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .brand-badge,
-      .brand-badge::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-
-    .brand-badge .logo-b {
-      color: #092147;
-    }
-
-    .brand-badge .logo-pt {
-      color: #169c89;
-    }
-
-    .company-block {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .company-th {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-
-    .company-en {
-      font-size: 10.5px;
-      font-weight: 400;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
-      margin-top: 2px;
-    }
-
-    .header-divider {
-      width: 1px;
-      height: 44px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(125, 249, 255, 0.65) 50%, rgba(255, 255, 255, 0) 100%);
-      box-shadow: 0 0 8px rgba(125, 249, 255, 0.45);
-      flex-shrink: 0;
-    }
-
-    .header-left-user-group {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .header-right-group {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-shrink: 0;
-    }
-
-    .header-datetime-pill {
-      background: rgba(7, 23, 46, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 10px;
-      padding: 8px 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: #ffffff;
-      white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .header-datetime-pill i {
-      font-size: 16px;
-      color: #7df9ff;
-    }
-
-    .user-profile-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .user-avatar-wrap {
-      position: relative;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      color: #ffffff;
-      flex-shrink: 0;
-    }
-
-    .user-online-dot {
-      position: absolute;
-      bottom: 1px;
-      right: 1px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: #20c997;
-      border: 2px solid var(--teal-dark);
-    }
-
-    .user-name {
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-
-    .user-emp-id {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.8);
-      line-height: 1.25;
-    }
-
-    .form-actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-code-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .form-code-icon {
-      font-size: 22px;
-      color: #ffffff;
-      line-height: 1;
-    }
-
-    .form-code-text-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.2;
-    }
-
-    .form-code-text-sub {
-      font-size: 10.5px;
-      font-weight: 400;
-      letter-spacing: 0.4px;
-      color: rgba(255, 255, 255, 0.85);
-      line-height: 1.2;
-      margin-top: 1px;
-    }
-
-    .header-pills-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .counter-pill {
-      background: rgba(7, 23, 46, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-      border-radius: 7px;
-      padding: 2px 9px;
-      font-size: 11.5px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      line-height: 1.4;
-    }
-
-    .logout-link {
-      background: rgba(7, 23, 46, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-      text-decoration: none;
-      border-radius: 7px;
-      padding: 2px 9px;
-      font-size: 11.5px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      line-height: 1.4;
-      transition: var(--transition);
-    }
-
-    .logout-link:hover {
-      background: rgba(220, 53, 69, 0.85);
-      border-color: #ff6b6b;
-      color: #ffffff;
-    }
-
-    /* KPI Summary Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .kpi-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      box-shadow: var(--card-shadow);
-      transition: var(--transition);
-    }
-
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      border-color: #b8c7d9;
-    }
-
-    .kpi-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-
-    .kpi-total .kpi-icon {
-      background: rgba(10, 36, 71, 0.1);
-      color: var(--navy-primary);
-    }
-
-    .kpi-done .kpi-icon {
-      background: rgba(14, 138, 95, 0.12);
-      color: var(--success);
-    }
-
-    .kpi-pending .kpi-icon {
-      background: rgba(217, 130, 11, 0.12);
-      color: var(--warning);
-    }
-
-    .kpi-high .kpi-icon {
-      background: rgba(201, 42, 42, 0.12);
-      color: var(--danger);
-    }
-
-    .kpi-label {
-      font-size: 13px;
-      color: var(--gray-text);
-      font-weight: 500;
-      line-height: 1.25;
-    }
-
-    .kpi-value {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--dark-text);
-      margin-top: 2px;
-    }
-
-    .kpi-total .kpi-value { color: var(--navy-primary); }
-    .kpi-done .kpi-value { color: var(--success); }
-    .kpi-pending .kpi-value { color: #b56a04; }
-    .kpi-high .kpi-value { color: var(--danger); }
-
-    /* Cards / Form / Filter / Table */
-    .form-container,
-    .filter-container,
-    .table-container {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 20px 22px;
-      box-shadow: var(--card-shadow);
-    }
-
-    .form-container {
-      margin-bottom: 18px;
-    }
-
-    .section-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #e7edf3;
-    }
-
-    /* แถบหัวข้อ Task & Activity Log พื้นหลังสีเขียวอมฟ้า */
-    .task-log-header-bar {
-      background: linear-gradient(90deg, #0b6b63 0%, #0d7a71 55%, #0f867c 100%);
-      border-radius: 12px;
-      padding: 11px 16px;
-      margin-bottom: 16px;
-      border-bottom: none;
-      box-shadow: 0 4px 12px rgba(11, 107, 99, 0.22);
-    }
-
-    .task-log-header-bar .table-top-caption {
-      color: #ffffff;
-      font-size: 15.5px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-    }
-
-    .task-log-header-bar .table-top-caption i {
-      color: #b7fff7 !important;
-      font-size: 18px;
-    }
-
-    .form-title,
-    .filter-title {
-      font-weight: 600;
-      margin: 0;
-      color: var(--navy-primary);
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .form-title i,
-    .filter-title i {
-      color: var(--teal-primary);
-      font-size: 18px;
-    }
-
-    /* Month Filter & Date Sort Controls */
-    .log-filter-controls {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-pill-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 9px;
-      padding: 3px 6px 3px 10px;
-      height: 34px;
-      box-shadow: 0 2px 6px rgba(7, 23, 46, 0.12);
-      transition: var(--transition);
-    }
-
-    .filter-pill-group:focus-within {
-      border-color: #a8fff5;
-      box-shadow: 0 0 0 3px rgba(168, 255, 245, 0.3);
-    }
-
-    .filter-pill-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--navy-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin: 0;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .filter-pill-label i {
-      color: var(--teal-primary);
-      font-size: 14px;
-    }
-
-    .month-select-clean {
-      border: 1px solid #d5dfe9;
-      border-radius: 7px;
-      background-color: #f8fafc;
-      color: var(--dark-text);
-      font-size: 12.5px;
-      font-weight: 500;
-      height: 26px;
-      padding: 0 22px 0 8px;
-      cursor: pointer;
-      min-width: 150px;
-    }
-
-    .month-select-clean:focus {
-      outline: none;
-      border-color: var(--teal-primary);
-      background-color: #ffffff;
-    }
-
-    .date-sort-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      background: #ffffff;
-      color: var(--navy-primary);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: 0 2px 6px rgba(7, 23, 46, 0.12);
-      transition: var(--transition);
-      white-space: nowrap;
-    }
-
-    .date-sort-btn:hover {
-      background: #e6f7f5;
-      border-color: #ffffff;
-      color: var(--teal-dark);
-      transform: translateY(-1px);
-    }
-
-    .date-sort-btn i {
-      color: var(--teal-primary);
-      font-size: 14px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--gray-text);
-      margin-bottom: 5px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-control {
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 14px;
-      border: 1px solid #cfd9e3;
-      color: var(--dark-text);
-      transition: var(--transition);
-    }
-
-    .form-control:focus {
-      border-color: var(--teal-primary);
-      box-shadow: 0 0 0 0.2rem rgba(11, 125, 114, 0.16);
-    }
-
-    .file-upload-container {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
-    }
-
-    .custom-file-upload {
-      background-color: var(--teal-primary);
-      color: #ffffff;
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: var(--transition);
-      font-weight: 500;
-      font-size: 13.5px;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .custom-file-upload:hover {
-      background-color: var(--teal-dark);
-      transform: translateY(-1px);
-    }
-
-    .file-name {
-      color: var(--gray-text);
-      font-size: 13px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 190px;
-    }
-
-    .submit-btn {
-      background: linear-gradient(135deg, var(--navy-primary) 0%, var(--teal-primary) 100%);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-weight: 500;
-      font-size: 14.5px;
-      width: 100%;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(10, 36, 71, 0.18);
-    }
-
-    .submit-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(11, 125, 114, 0.25);
-    }
-
-    .calendar-container {
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .show-all-btn {
-      background-color: #f4f7fa;
-      color: var(--navy-primary);
-      border: 1px solid #cfd9e3;
-      border-radius: 8px;
-      padding: 9px 14px;
-      font-weight: 500;
-      font-size: 13.5px;
-      width: 100%;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .show-all-btn:hover {
-      background-color: var(--teal-light);
-      border-color: var(--teal-primary);
-      color: var(--teal-dark);
-    }
-
-    /* Table & DataTables */
-    .table-container {
-      width: 100% !important;
-      max-width: 100% !important;
-    }
-
-    .table-top-caption {
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--navy-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dataTables_wrapper {
-      width: 100% !important;
-    }
-
-    .dataTables_wrapper .dataTables_length {
-      margin-bottom: 14px;
-      font-size: 13px;
-      color: var(--gray-text);
-    }
-
-    .dataTables_wrapper .dataTables_filter {
-      margin-bottom: 14px;
-      font-size: 13px;
-      color: var(--gray-text);
-    }
-
-    .dataTables_wrapper .dataTables_filter input {
-      border-radius: 8px;
-      padding: 6px 12px;
-      border: 1px solid #cfd9e3;
-      margin-left: 6px;
-    }
-
-    .dataTables_wrapper .dataTables_filter input:focus {
-      outline: none;
-      border-color: var(--teal-primary);
-    }
-
-    .dataTables_wrapper .dataTables_paginate,
-    .dataTables_wrapper .dataTables_info,
-    .dataTables_wrapper .dataTables_length,
-    .dataTables_wrapper .dataTables_filter {
-      width: 100% !important;
-    }
-
-    .dataTables_wrapper .dataTables_paginate {
-      text-align: right !important;
-      white-space: nowrap !important;
-      margin-top: 12px;
-    }
-
-    .dataTables_wrapper .dataTables_info {
-      white-space: nowrap !important;
-      color: var(--gray-text);
-      font-size: 13px;
-      margin-top: 12px;
-    }
-
-    .todo-list__items {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 0;
-    }
-
-    #todoTable {
-      width: 100% !important;
-      table-layout: fixed !important;
-      border-collapse: separate !important;
-      border-spacing: 0 !important;
-    }
-
-    #todoTable_wrapper {
-      width: 100% !important;
-    }
-
-    #todoTable thead th:nth-child(1) { width: 30px !important; }
-    #todoTable thead th:nth-child(2) { width: 106px !important; }
-    #todoTable thead th:nth-child(3) { width: 86px !important; }
-    #todoTable thead th:nth-child(4) { width: 50% !important; }
-    #todoTable thead th:nth-child(5) { width: 98px !important; }
-    #todoTable thead th:nth-child(6) { width: 104px !important; }
-    #todoTable thead th:nth-child(7) { width: 74px !important; }
-    #todoTable thead th:nth-child(8) { width: 64px !important; }
-    #todoTable thead th:nth-child(9) { width: 64px !important; }
-
-    #todoTable tbody td:nth-child(1) { width: 30px !important; }
-    #todoTable tbody td:nth-child(2) { width: 106px !important; }
-    #todoTable tbody td:nth-child(3) { width: 86px !important; }
-    #todoTable tbody td:nth-child(4) {
-      width: 50% !important;
-      word-wrap: break-word !important;
-      white-space: pre-line !important;
-      overflow-wrap: break-word !important;
-      max-width: 400px !important;
-    }
-    #todoTable tbody td:nth-child(5) { width: 98px !important; }
-    #todoTable tbody td:nth-child(6) { width: 104px !important; }
-    #todoTable tbody td:nth-child(7) { width: 74px !important; }
-    #todoTable tbody td:nth-child(8) { width: 64px !important; }
-    #todoTable tbody td:nth-child(9) { width: 64px !important; }
-
-    /* Unified rounded cool-gray header bar matching reference image */
-    .custom-thead tr {
-      background: linear-gradient(90deg, #e6ebf0 0%, #e2e7ed 55%, #dde3ea 100%);
-      border-top: 1px solid #d2dbe4;
-      border-bottom: 1px solid #cbd5e1;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-
-    .custom-thead th {
-      padding: 13px 10px;
-      font-weight: 600;
-      font-size: 13px;
-      line-height: 1.3;
-      color: #162233;
-      background: transparent !important;
-      border-top: 1px solid #d2dbe4;
-      border-bottom: 1px solid #cbd5e1;
-      white-space: nowrap;
-      vertical-align: middle;
-    }
-
-    .custom-thead th:nth-child(2) {
-      border-top-left-radius: 12px;
-      border-bottom-left-radius: 12px;
-      border-left: 1px solid #d2dbe4;
-    }
-
-    .custom-thead th:last-child {
-      border-top-right-radius: 12px;
-      border-bottom-right-radius: 12px;
-      border-right: 1px solid #d2dbe4;
-    }
-
-    .th-label {
-      display: inline-block;
-      line-height: 1.25;
-      vertical-align: middle;
-    }
-
-    .th-sub {
-      display: block;
-      font-size: 11px;
-      font-weight: 400;
-      color: #5a687a;
-      line-height: 1.15;
-      margin-top: 1px;
-    }
-
-    /* DataTables sort icon alignment & styling */
-    table.dataTable thead > tr > th.sorting,
-    table.dataTable thead > tr > th.sorting_asc,
-    table.dataTable thead > tr > th.sorting_desc {
-      padding-right: 22px !important;
-    }
-
-    table.dataTable thead > tr > th.sorting:before,
-    table.dataTable thead > tr > th.sorting_asc:before,
-    table.dataTable thead > tr > th.sorting_desc:before {
-      opacity: 0.75 !important;
-      color: #64748b !important;
-    }
-
-    table.dataTable thead > tr > th.sorting:after,
-    table.dataTable thead > tr > th.sorting_asc:after,
-    table.dataTable thead > tr > th.sorting_desc:after {
-      opacity: 0.55 !important;
-      color: #64748b !important;
-    }
-
-    table.dataTable thead > tr > th.sorting_asc:before,
-    table.dataTable thead > tr > th.sorting_desc:after {
-      opacity: 1 !important;
-      color: var(--teal-primary) !important;
-    }
-
-    .custom-table td {
-      padding: 13px 10px;
-      font-size: 13.5px;
-      vertical-align: middle;
-      border-bottom: 1px solid #e6ecf2;
-    }
-
-    .custom-table tr {
-      transition: var(--transition);
-    }
-
-    .custom-table tbody tr:hover {
-      background-color: #f3f8fc;
-    }
-
-    .table-responsive {
-      width: 100% !important;
-      overflow-x: auto !important;
-    }
-
-    /* Badges */
-    .status-badge {
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-      display: inline-block;
-      min-width: 56px;
-      text-align: center;
-      border: 1px solid transparent;
-    }
-
-    .status-no {
-      background-color: #fff4e5;
-      color: #b56a04;
-      border-color: #ffd8a8;
-    }
-
-    .status-yes {
-      background-color: #e6f7f0;
-      color: #0b724e;
-      border-color: #96e2c6;
-    }
-
-    .priority-badge {
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: inline-block;
-      min-width: 64px;
-      text-align: center;
-      border: 1px solid transparent;
-    }
-
-    .priority-high {
-      background-color: #fff0f0;
-      color: #c92a2a;
-      border-color: #ffc9c9;
-    }
-
-    .priority-medium {
-      background-color: #fff8eb;
-      color: #c47406;
-      border-color: #ffe0a3;
-    }
-
-    .priority-low {
-      background-color: #eef5ff;
-      color: #1c5db6;
-      border-color: #bdd7ff;
-    }
-
-    /* Action Buttons */
-    .action-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      transition: var(--transition);
-      cursor: pointer;
-      text-decoration: none;
-      margin: 0 2px;
-      font-size: 15px;
-    }
-
-    .file-btn {
-      background-color: var(--teal-light);
-      color: var(--teal-dark);
-    }
-
-    .file-btn:hover {
-      background-color: var(--teal-primary);
-      color: #ffffff;
-    }
-
-    .edit-btn {
-      background-color: #fff8eb;
-      color: #c47406;
-    }
-
-    .edit-btn:hover {
-      background-color: #f59f00;
-      color: #ffffff;
-    }
-
-    .delete-btn {
-      background-color: #fff0f0;
-      color: var(--danger);
-    }
-
-    .delete-btn:hover {
-      background-color: var(--danger);
-      color: #ffffff;
-    }
-
-    /* Child Row Content */
-    .child-row-content {
-      background: #f8fafc;
-      border-radius: 8px;
-      padding: 15px;
-      margin: 10px 0;
-      border-left: 4px solid var(--navy-primary);
-      animation: slideDown 0.25s ease-out;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    .child-row-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid #e6ecf2;
-    }
-
-    .child-row-item:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-    }
-
-    .child-row-label {
-      font-weight: 600;
-      color: var(--gray-text);
-      min-width: 100px;
-      font-size: 13.5px;
-    }
-
-    .child-row-value {
-      flex: 1;
-      text-align: right;
-    }
-
-    .child-actions {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid #e6ecf2;
-    }
-
-    /* Modal Styles */
-    .modal-content {
-      border-radius: 14px;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 12px 32px rgba(9, 27, 56, 0.18);
-    }
-
-    .modal-header {
-      background: var(--navy-primary);
-      color: #ffffff;
-      border-top-left-radius: 13px;
-      border-top-right-radius: 13px;
-      border-bottom: none;
-      padding: 16px 22px;
-    }
-
-    .modal-header .btn-close {
-      filter: invert(1);
-    }
-
-    .modal-title {
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 17px;
-    }
-
-    .modal-body {
-      padding: 22px;
-    }
-
-    .modal-footer {
-      border-top: 1px solid #e6ecf2;
-      padding: 15px 22px;
-    }
-
-    /* Loading Spinner */
-    .loading-spinner {
+    #verify-success-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
       display: none;
-      text-align: center;
-      padding: 24px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(2px);
+      font-family: 'Prompt', sans-serif;
+      padding: 16px;
     }
 
-    .spinner-border {
-      color: var(--teal-primary);
+    #verify-success-overlay.show {
+      display: flex;
+      animation: verifyOverlayFadeIn 0.2s ease-out;
     }
 
-    /* Pagination */
-    .dataTables_wrapper .dataTables_paginate .paginate_button {
-      padding: 5px 11px;
-      margin: 0 2px;
-      border-radius: 6px;
-      border: 1px solid #cfd9e3;
+    @keyframes verifyOverlayFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .verify-card {
       background: #ffffff;
-      color: var(--navy-primary) !important;
-      font-size: 13px;
-    }
-
-    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-      background: var(--teal-light) !important;
-      color: var(--teal-dark) !important;
-      border-color: var(--teal-primary);
-    }
-
-    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-      background: var(--navy-primary) !important;
-      color: #ffffff !important;
-      border-color: var(--navy-primary);
-    }
-
-    /* Datepicker Styling */
-    .ui-datepicker {
-      font-family: 'Kanit', sans-serif;
-      font-size: 15px;
-      width: 315px;
-      margin: 0 auto;
-      border-radius: 10px;
-      border-color: #d8e1eb;
-      box-shadow: 0 4px 12px rgba(13, 42, 86, 0.06);
-    }
-
-    .ui-datepicker-header {
-      background: var(--navy-primary);
-      color: #ffffff;
-      border-color: var(--navy-primary);
+      width: 100%;
+      max-width: 430px;
       border-radius: 8px;
-      font-size: 15px;
-      padding: 7px 0;
-    }
-
-    .ui-datepicker th {
-      font-weight: 600;
-      font-size: 13px;
-      color: var(--gray-text);
-      padding: 6px;
-    }
-
-    .ui-datepicker td {
-      padding: 3px;
-      position: relative;
-    }
-
-    .ui-datepicker td a {
+      padding: 34px 28px 28px;
       text-align: center;
-      display: block;
-      padding: 7px;
-      font-size: 13.5px;
-      position: relative;
-      border-radius: 6px;
-      border: 1px solid transparent !important;
-      background: #f8fafc !important;
-      color: var(--dark-text) !important;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
     }
 
-    .ui-datepicker td a.ui-state-active {
-      background: var(--teal-primary) !important;
-      color: #ffffff !important;
-      font-weight: 600;
-    }
-
-    .ui-datepicker td.has-data a:after {
-      content: '';
-      position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 6px;
-      height: 6px;
-      background-color: var(--success);
+    .verify-check-ring {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 20px;
       border-radius: 50%;
-      z-index: 10;
+      border: 3px solid #bce3b0;
+      background: #f5fbf3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .ui-datepicker-prev,
-    .ui-datepicker-next {
-      font-size: 14px;
-      width: 26px;
-      height: 26px;
-      line-height: 26px;
-      top: 6px !important;
+    .verify-check-mark {
+      width: 38px;
+      height: 20px;
+      border-left: 4px solid #88cb75;
+      border-bottom: 4px solid #88cb75;
+      transform: rotate(-45deg) translate(2px, -3px);
+    }
+
+    .verify-title-box {
+      display: block;
+      background: transparent;
+      color: #111827;
+      font-size: 27px;
+      font-weight: 700;
+      padding: 4px 0;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .verify-user-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e11d48;
+      margin-bottom: 14px;
+      min-height: 24px;
+    }
+
+    .verify-next-link {
+      display: inline-block;
+      color: #2563eb;
+      text-decoration: underline;
+      font-size: 15px;
+      font-weight: 500;
       cursor: pointer;
+      margin-bottom: 8px;
     }
 
-    @keyframes slideDown {
-      from {
-        opacity: 0;
-        transform: translateY(-8px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Responsive Adjustments */
-    @media (max-width: 1199px) {
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .app-header {
-        flex-wrap: wrap;
-      }
-
-      .header-left-user-group {
-        flex-basis: 100%;
-        order: 3;
-        padding-top: 10px;
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
-      }
-    }
-
-    @media (max-width: 767px) {
-      .app-container {
-        padding: 12px;
-      }
-
-      .app-header {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 14px 16px;
-        gap: 12px;
-      }
-
-      .header-divider {
-        display: none;
-      }
-
-      .header-left-user-group {
-        border-top: none;
-        padding-top: 0;
-        flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      .header-datetime-pill {
-        font-size: 12px;
-        padding: 6px 12px;
-        white-space: normal;
-      }
-
-      .header-right-group {
-        width: 100%;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 12px;
-        padding-top: 10px;
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-      }
-
-      .kpi-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-
-      .kpi-card {
-        padding: 12px;
-        gap: 10px;
-      }
-
-      .kpi-icon {
-        width: 38px;
-        height: 38px;
-        font-size: 17px;
-      }
-
-      .kpi-value {
-        font-size: 16px;
-      }
-
-      .table-container,
-      .form-container,
-      .filter-container {
-        padding: 15px;
-      }
-
-      .task-log-header-bar {
-        padding: 11px 12px;
-      }
-
-      .log-filter-controls {
-        width: 100%;
-      }
-
-      .filter-pill-group {
-        flex: 1;
-        justify-content: space-between;
-      }
-
-      .month-select-clean {
-        flex: 1;
-        min-width: 0;
-      }
-
-      .custom-thead th:nth-child(2) {
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
-      }
-
-      .custom-thead th:last-child {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
-      }
-
-      #todoTable thead th:not(:nth-child(1)):not(:nth-child(2)):not(:nth-child(3)),
-      #todoTable tbody td:not(:nth-child(1)):not(:nth-child(2)):not(:nth-child(3)) {
-        display: none !important;
-      }
-
-      #todoTable thead th:nth-child(1),
-      #todoTable tbody td:nth-child(1) {
-        display: table-cell !important;
-        width: 30px !important;
-      }
-
-      .dtr-control {
-        display: table-cell !important;
-        width: 30px !important;
-        padding: 8px 4px !important;
-        text-align: center !important;
-        vertical-align: middle !important;
-        cursor: pointer !important;
-        user-select: none !important;
-        position: relative !important;
-      }
-
-      .dtr-control:before {
-        content: '\2295' !important;
-        display: inline-block !important;
-        color: var(--teal-primary) !important;
-        font-weight: bold !important;
-        font-size: 18px !important;
-        text-align: center !important;
-        cursor: pointer !important;
-        width: 22px !important;
-        height: 22px !important;
-        line-height: 22px !important;
-        border-radius: 50% !important;
-        background-color: var(--teal-light) !important;
-        border: 1px solid rgba(11, 125, 114, 0.35) !important;
-        transition: var(--transition);
-      }
-
-      .dtr-control.parent:before {
-        content: '\2296' !important;
-        color: var(--danger) !important;
-        background-color: #fff0f0 !important;
-        border-color: rgba(201, 42, 42, 0.35) !important;
-      }
-
-      tr.child {
-        width: 100% !important;
-        display: table-row !important;
-      }
-
-      tr.child td {
-        width: 100% !important;
-        padding: 0 !important;
-        border: none !important;
-        display: table-cell !important;
-        colspan: 3 !important;
-      }
-
-      tr.child ul.dtr-details {
-        display: none !important;
-      }
-
-      .child-row-content {
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 16px 14px !important;
-        border-radius: 0 !important;
-        box-sizing: border-box !important;
-        background: #f8fafc !important;
-        border-left: 4px solid var(--navy-primary) !important;
-      }
-
-      #todoTable thead th:nth-child(1) { width: 30px !important; }
-      #todoTable thead th:nth-child(2) { width: 45% !important; }
-      #todoTable thead th:nth-child(3) { width: 25% !important; }
-
-      #todoTable tbody td:nth-child(1) { width: 30px !important; }
-      #todoTable tbody td:nth-child(2) { width: 45% !important; }
-      #todoTable tbody td:nth-child(3) { width: 25% !important; }
-    }
-
-    @media screen and (min-width: 768px) {
-      .dtr-control-header,
-      .dtr-control {
-        display: none !important;
-      }
-
-      #todoTable thead th:first-child,
-      #todoTable tbody td:first-child {
-        display: none !important;
-      }
-    }
-
-    #todoTable.dataTable th:nth-child(4),
-    #todoTable.dataTable td:nth-child(4) {
-      width: 50% !important;
-      min-width: 280px !important;
-      max-width: 400px !important;
-      word-wrap: break-word !important;
-      white-space: pre-line !important;
-      overflow-wrap: break-word !important;
-    }
-
-    #todoTable.dataTable {
-      table-layout: fixed !important;
-      width: 100% !important;
-    }
-
-    .dataTables_wrapper .dataTable th:nth-child(4),
-    .dataTables_wrapper .dataTable td:nth-child(4) {
-      width: 50% !important;
-      min-width: 280px !important;
-      max-width: 400px !important;
-    }
-
-    .dataTable th,
-    .dataTable td {
-      box-sizing: border-box !important;
+    .verify-countdown-text {
+      font-size: 13px;
+      color: #6b7280;
     }
   </style>
 </head>
-
-<body>
-  <div class="app-container">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="header-brand-group">
-        <div class="brand-badge" title="BUDHPINTONG COMPANY LIMITED">
-          <span class="logo-b">B</span><span class="logo-pt">PT</span>
-        </div>
-        <div class="company-block">
-          <div class="company-th">บริษัท บุษย์พิณทอง จำกัด</div>
-          <div class="company-en">BUDHPINTONG COMPANY LIMITED</div>
-        </div>
-      </div>
-
-      <div class="header-left-user-group">
-        <div class="header-divider"></div>
-        <div class="user-profile-box">
-          <div class="user-avatar-wrap">
-            <i class="bi bi-person-fill"></i>
-            <span class="user-online-dot"></span>
-          </div>
-          <div>
-            <div class="user-name">กวิสรา วงศ์วรกุลกิจ</div>
-            <div class="user-emp-id">Emp ID: 690137</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="header-right-group">
-        <div class="header-datetime-pill" id="header-live-datetime">
-          <i class="bi bi-calendar2-check"></i>
-          <span id="header-datetime-text">วันจันทร์ที่ 14 ธ.ค. 2569 • 14:13 น.</span>
-        </div>
-        <div class="header-divider"></div>
-        <div class="form-actions-stack">
-          <div class="form-code-row">
-            <i class="bi bi-file-earmark-text form-code-icon"></i>
-            <div>
-              <div class="form-code-text-title">Employee To-Do List System</div>
-            </div>
-          </div>
-          <div class="header-pills-row">
-            <span class="counter-pill">
-              <i class="bi bi-list-task"></i>
-              <span id="task-count">0</span> All Items
-            </span>
-            <a href="https://sites.google.com/view/bps-employee-to-do-list-system" target="_top" onclick="handleLogoutRefresh(event)" class="logout-link">
-              <i class="bi bi-box-arrow-right"></i> Logout
-            </a>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- KPI Summary Row -->
-    <section class="kpi-grid" aria-label="สรุปสถานะภาระงาน">
-      <div class="kpi-card kpi-total">
-        <div class="kpi-icon"><i class="bi bi-journal-check"></i></div>
-        <div>
-          <div class="kpi-label">All Items</div>
-          <div class="kpi-value"><span id="kpi-total">0</span> </div>
-        </div>
-      </div>
-
-      <div class="kpi-card kpi-done">
-        <div class="kpi-icon"><i class="bi bi-check-circle-fill"></i></div>
-        <div>
-          <div class="kpi-label">Completed (YES)</div>
-          <div class="kpi-value"><span id="kpi-done">0</span> </div>
-        </div>
-      </div>
-
-      <div class="kpi-card kpi-pending">
-        <div class="kpi-icon"><i class="bi bi-clock-history"></i></div>
-        <div>
-          <div class="kpi-label">Pending (NO)</div>
-          <div class="kpi-value"><span id="kpi-pending">0</span> </div>
-        </div>
-      </div>
-
-      <div class="kpi-card kpi-high">
-        <div class="kpi-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
-        <div>
-          <div class="kpi-label">High Priority</div>
-          <div class="kpi-value"><span id="kpi-high">0</span> </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="row g-4">
-      <div class="col-lg-4">
-        <!-- Form Section -->
-        <div class="form-container">
-          <div class="section-header-bar">
-            <h3 class="form-title"><i class="bi bi-plus-square-fill"></i>Add Task / Activity</h3>
-          </div>
-
-          <div class="row g-2">
-            <div class="col-sm-6">
-              <div class="form-group">
-                <label for="todo-date" class="field-label">Date</label>
-                <input id="todo-date" type="date" class="form-control" />
+<body translate="no">
+  <html>
+  <head>
+    <meta charset="utf-8">
+    <title>ระบบลงชื่อเข้าสอบประจำกลางภาคต้น</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+  </head>
+  <body>
+    <div class="login-root">
+      <div class="box-root flex-flex flex-direction--column" style="min-height: 100vh;flex-grow: 1;">
+        <div class="loginbackground box-background--white padding-top--64">
+          <div class="loginbackground-gridContainer">
+            <div class="box-root flex-flex" style="grid-area: top / start / 8 / end;">
+              <div class="box-root"
+                style="background-image: linear-gradient(white 0%, rgb(247, 250, 252) 33%); flex-grow: 1;">
               </div>
             </div>
-            <div class="col-sm-6">
-              <div class="form-group">
-                <label for="todo-time" class="field-label">Time</label>
-                <input id="todo-time" type="time" class="form-control" />
+            <div class="box-root flex-flex" style="grid-area: 4 / 2 / auto / 5;">
+              <div class="box-root box-divider--light-all-2 animationLeftRight tans3s" style="flex-grow: 1;"></div>
+            </div>
+            <div class="box-root flex-flex" style="grid-area: 6 / start / auto / 2;">
+              <div class="box-root box-background--blue800" style="flex-grow: 1;"></div>
+            </div>
+            <div class="box-root flex-flex" style="grid-area: 7 / start / auto / 4;">
+              <div class="box-root box-background--blue animationLeftRight" style="flex-grow: 1;"></div>
+            </div>
+            <div class="box-root flex-flex" style="grid-area: 8 / 4 / auto / 6;">
+              <div class="box-root box-background--gray100 animationLeftRight tans3s" style="flex-grow: 1;"></div>
+            </div>
+            <div class="box-root flex-flex" style="grid-area: 2 / 15 / auto / end;">
+              <div class="box-root box-background--cyan200 animationRightLeft tans4s" style="flex-grow: 1;"></div>
+            </div>
+            <div class="box-root flex-flex" style="grid-area: 3 / 14 / auto / end;">
+              <div class="box-root box-background--blue animationRightLeft" style="flex-grow: 1;"></div>
+            </div>
+            <div class="box-root flex-flex" style="grid-area: 4 / 17 / auto / 20;">
+              <div class="box-root box-background--gray100 animationRightLeft tans4s" style="flex-grow: 1;"></div>
+            </div>
+            <div class="box-root flex-flex" style="grid-area: 5 / 14 / auto / 17;">
+              <div class="box-root box-divider--light-all-2 animationRightLeft tans3s" style="flex-grow: 1;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="box-root padding-top--24 flex-flex flex-direction--column" style="flex-grow: 1; z-index: 9;">
+          <div class="box-root padding-top--48 padding-bottom--24 flex-flex flex-justifyContent--center">
+            <h1><a href="http://blog.stackfindover.com/" rel="dofollow">BUDHPINTONG COMPANY LIMITED</a></h1>
+          </div>
+          <div class="formbg-outer">
+            <div class="formbg">
+              <div class="formbg-inner padding-horizontal--48">
+                <div class="field">
+                  <center>
+                    <img src="https://s.imgz.io/2026/11/06/Logo4b0dff7fb809c65c.jpg" width="100">
+                    <a class="ssolink" href="#">บริษัท บุษย์พิณทอง จำกัด</br><font style="color:orange;">Employee To-Do List System</font></a>
+                  </center>
+                </div>               
+                </br>
+                <form id="stripe-login" onsubmit="event.preventDefault(); checkLogin();">
+                  <div class="field padding-bottom--24">
+                    <label for="email">Username</label>
+                    <input type="text" placeholder="" id="username">
+                  </div>
+                  <div class="field padding-bottom--24">
+                    <div class="grid--50-50">
+                      <label for="password">Password</label>
+                      <!-- <div class="reset-pass">
+                      <a href="#">Forgot your password?</a>
+                    </div> -->
+                    </div>
+                    <input type="password" placeholder="" id="password">
+                  </div>
+                  <div>
+                    <input type="checkbox" onclick="myFunction()"><label for="">Show Password</label>
+                  </div>
+                  <div class="field field-checkbox padding-bottom--24 flex-flex align-center">
+                    <!-- <label for="checkbox">
+                    <input type="checkbox" name="checkbox"> Stay signed in for a week
+                  </label> -->
+                  </div>
+                  <div class="field padding-bottom--24">
+                    <input type="submit" name="submit" value="Sign In">
+                  </div>
+                </form>
+                <div class="field">
+                  <center>
+                    <a class="ssolink">Forgot Password / Register: Contact Admin.</a>
+                    <?!=include ('clock') ?>
+                  </center>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div class="form-group">
-            <label for="todo-name" class="field-label">Activity Details</label>
-            <textarea id="todo-name" class="form-control" rows="2" placeholder="Enter activity details..."></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="todo-priority" class="field-label">Priority</label>
-            <select id="todo-priority" class="form-control">
-              <option value="High">High</option>
-              <option value="Medium">Medium</option>
-              <option value="Low">Low</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="field-label">ไฟล์แนบ (Attachments)</label>
-            <div class="file-upload-container">
-              <label for="todo-file" class="custom-file-upload">
-                <i class="bi bi-paperclip"></i>เลือกไฟล์ (Choose File)
-              </label>
-              <span class="file-name" id="file-name">No file selected</span>
-              <input id="todo-file" type="file" class="d-none" onchange="updateFileName()" />
-            </div>
-          </div>
-
-          <button class="submit-btn" onClick="addItem()">
-            <i class="bi bi-check-lg"></i>Record activity
-          </button>
-        </div>
-
-        <!-- Filter Section -->
-        <div class="filter-container">
-          <div class="section-header-bar">
-            <h3 class="filter-title"><i class="bi bi-calendar3"></i>Activity History Calendar</h3>
-          </div>
-          <div class="calendar-container" id="calendar-filter"></div>
-          <button class="show-all-btn" onclick="renderTable()">
-            <i class="bi bi-table"></i>Show All Calendar Events
-          </button>
-        </div>
-      </div>
-
-      <div class="col-lg-8">
-        <!-- Table Section -->
-        <div class="table-container">
-          <div class="section-header-bar task-log-header-bar">
-            <div class="table-top-caption">
-              <i class="bi bi-card-checklist"></i>
-              <span>Task & Activity Log</span>
-            </div>
-
-            <!-- ตัวกรองเฉพาะเดือน และปุ่มเรียงลำดับวันที่ -->
-            <div class="log-filter-controls">
-              <div class="filter-pill-group">
-                <label for="month-filter" class="filter-pill-label">
-                  <i class="bi bi-calendar-month"></i>
-                  <span>Month</span>
-                </label>
-                <select id="month-filter" class="month-select-clean" onchange="filterByMonth(this.value)">
-                  <option value="ALL">ทุกเดือน (All Months)</option>
-                </select>
+            <div class="footer-link padding-top--24">
+              <span><a href="https://www.budhpintong.com/">บริษัท บุษย์พิณทอง จำกัด 129/3 หมู่ 1 ต.เหมือง อ.เมือง จ.ชลบุรี 20130</a></span>
+              <div class="listing padding-top--14 padding-bottom--24 flex-flex center-center">
+                <span><a href="#">Copyright © 2026. Contact: 080-4198239</span>
               </div>
-
-              <button type="button" id="sort-date-btn" class="date-sort-btn" onclick="toggleDateSortOrder()" title="สลับการเรียงลำดับวันที่">
-                <i class="bi bi-sort-down" id="sort-date-icon"></i>
-                <span id="sort-date-label">วันที่: ล่าสุด → เก่าสุด</span>
-              </button>
             </div>
-          </div>
-
-          <div class="loading-spinner" id="loading-spinner">
-            <div class="spinner-border" role="status">
-              <span class="visually-hidden">Loading data..</span>
-            </div>
-            <p class="mt-2 text-muted">Loading tasks...</p>
-          </div>
-
-          <div class="table-responsive">
-            <table class="table table-hover custom-table todo-list__items" id="todoTable">
-              <thead class="custom-thead">
-                <tr>
-                  <th scope="col" class="dtr-control-header" style="width: 20px;"></th>
-                  <th scope="col" class="text-center"><span class="th-label">&nbsp; &nbsp; Date</span></span></th>
-                  <th scope="col" class="text-center"><span class="th-label">&nbsp; &nbsp; Time</span></span></th>
-                  <th scope="col" class="text-center"><span class="th-label">Activities</span></span></th>
-                  <th scope="col" class="text-center"><span class="th-label">Status</span></span></th>
-                  <th scope="col" class="text-center"><span class="th-label">Priority</span></span></th>
-                  <th scope="col" class="text-center"><span class="th-label">Atts.</span></span></th>
-                  <th scope="col" class="text-center"><span class="th-label">Edit</span></th>
-                  <th scope="col" class="text-center"><span class="th-label">Delete</span></th>
-                </tr>
-              </thead>
-              <tbody class="todo-items">
-                <!-- ข้อมูลจาก Spreadsheet จะแสดงที่นี่ -->
-              </tbody>
-            </table>
           </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Edit Modal -->
-  <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="editModalLabel"><i class="bi bi-pencil-square me-2"></i>Edit Task / Activity</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <!-- หน้าแจ้งเตือน Verification successful นับถอยหลัง 3 วินาที -->
+    <div id="verify-success-overlay" aria-live="polite">
+      <div class="verify-card">
+        <div class="verify-check-ring">
+          <div class="verify-check-mark"></div>
         </div>
-        <div class="modal-body">
-          <form id="editForm">
-            <input type="hidden" id="edit-id">
-            <div class="row g-2">
-              <div class="col-sm-6">
-                <div class="form-group">
-                  <label for="edit-date" class="field-label">Date</label>
-                  <input type="date" class="form-control" id="edit-date" required>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="form-group">
-                  <label for="edit-time" class="field-label">Time</label>
-                  <input type="time" class="form-control" id="edit-time" required>
-                </div>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="edit-name" class="field-label">Activity Details</label>
-              <textarea class="form-control" id="edit-name" rows="2" placeholder="" required></textarea>
-            </div>
-            <div class="form-group">
-              <label for="edit-priority" class="field-label">Priority</label>
-              <select class="form-control" id="edit-priority">
-                <option value="High">High</option>
-                <option value="Medium">Medium</option>
-                <option value="Low">Low</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="field-label">ไฟล์แนบ (Attachments)</label>
-              <div class="file-upload-container">
-                <label for="edit-file" class="custom-file-upload">
-                  <i class="bi bi-paperclip"></i>เลือกไฟล์ (Choose File)
-                </label>
-                <span class="file-name" id="edit-file-name">No file selected</span>
-                <input id="edit-file" type="file" class="d-none" onchange="updateEditFileName()" />
-              </div>
-            </div>
-          </form>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Close</button>
-          <button type="button" id="save-modal-btn" class="btn text-white" style="background: var(--navy-primary);" onclick="saveModalItem()">Save Changes</button>
-        </div>
+        <div class="verify-title-box">Verification successful</div>
+        <div class="verify-user-name" id="verify-user-display"></div>
+        <a class="verify-next-link" id="verify-manual-next" href="javascript:void(0)">Log into the system</a>
+        <div class="verify-countdown-text" id="verify-countdown-text">กำลังเข้าสู่ระบบใน 3 วินาที...</div>
       </div>
     </div>
-  </div>
+    
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+   
+    <?!=include ('js') ?>
 
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
-  <!-- DataTables -->
-  <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-  <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
-  <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
-  <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
-  <script>
-    function handleLogoutRefresh(event) {
-      if (event) event.preventDefault();
-      const targetUrl = 'https://sites.google.com/view/bps-employee-to-do-list-system';
-      try {
-        window.top.location.replace(targetUrl);
-      } catch (e) {
-        window.location.replace(targetUrl);
-      }
-    }
+    <script>
+      (function () {
+        let nextPageUrl = '';
+        let redirectTimer = null;
+        let countdownTimer = null;
+        let isVerifyShown = false;
 
-    function updateHeaderLiveDateTime() {
-      const target = document.getElementById('header-datetime-text');
-      if (!target) return;
-      const now = new Date();
-      const weekdays = ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'];
-      const monthsShort = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-      const dayName = weekdays[now.getDay()];
-      const dayNum = now.getDate();
-      const monthName = monthsShort[now.getMonth()];
-      const yearBE = now.getFullYear() + 543;
-      const hours = String(now.getHours()).padStart(2, '0');
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      target.textContent = `${dayName}ที่ ${dayNum} ${monthName} ${yearBE} • ${hours}:${minutes} น.`;
-    }
-    updateHeaderLiveDateTime();
-    setInterval(updateHeaderLiveDateTime, 15000);
-
-    // แปลงข้อความต้นฉบับจาก Sheet ให้คงการขึ้นบรรทัดใหม่โดยปลอดภัยต่อ HTML
-    function formatRawActivityText(text) {
-      if (text === null || text === undefined) return '';
-      const escaped = String(text)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-      return escaped.replace(/\r\n|\r|\n/g, '<br>');
-    }
-
-    // ตัวแปรสำหรับเก็บข้อมูลและตาราง
-    let allItemsData = []; // เก็บข้อมูลทั้งหมดเพื่อสร้างตัวเลือกเดือนและกรองตามเดือน
-    let currentData = [];
-    let dataTable = null;
-    let isDataLoaded = false;
-    let selectedMonth = 'ALL'; // 'ALL' หรือ 'YYYY-MM'
-    let dateSortDirection = 'desc'; // 'desc' = ล่าสุด -> เก่าสุด | 'asc' = เก่าสุด -> ล่าสุด
-
-    const THAI_MONTHS_FULL = [
-      'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-      'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
-    ];
-
-    function normalizeDateKey(dateStr) {
-      if (!dateStr) return '';
-      if (dateStr instanceof Date && !isNaN(dateStr)) {
-        const y = dateStr.getFullYear();
-        const m = String(dateStr.getMonth() + 1).padStart(2, '0');
-        const d = String(dateStr.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
-      const str = String(dateStr).trim();
-      const isoMatch = str.match(/^(\d{4}-\d{2}-\d{2})/);
-      if (isoMatch) return isoMatch[1];
-
-      const parsed = new Date(str);
-      if (!isNaN(parsed)) {
-        const y = parsed.getFullYear();
-        const m = String(parsed.getMonth() + 1).padStart(2, '0');
-        const d = String(parsed.getDate()).padStart(2, '0');
-        return `${y}-${m}-${d}`;
-      }
-      return str;
-    }
-
-    function getMonthKeyFromDate(dateStr) {
-      const key = normalizeDateKey(dateStr);
-      return key.length >= 7 ? key.slice(0, 7) : '';
-    }
-
-    function formatThaiMonthLabel(monthKey) {
-      if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return monthKey;
-      const [yStr, mStr] = monthKey.split('-');
-      const yearBE = parseInt(yStr, 10) + 543;
-      const monthIndex = parseInt(mStr, 10) - 1;
-      return `${THAI_MONTHS_FULL[monthIndex] || mStr} ${yearBE}`;
-    }
-
-    function getDateTimeSortScore(dateStr, timeStr) {
-      const dateDigits = normalizeDateKey(dateStr).replace(/-/g, '');
-      const timeDigits = String(timeStr || '00:00').replace(/[^0-9]/g, '').padEnd(4, '0').slice(0, 4);
-      const score = parseInt(`${dateDigits}${timeDigits}`, 10);
-      return isNaN(score) ? 0 : score;
-    }
-
-    function populateMonthDropdown(items) {
-      const select = document.getElementById('month-filter');
-      if (!select) return;
-
-      const prevSelected = selectedMonth;
-      const monthSet = new Set();
-
-      (items || []).forEach(item => {
-        const mk = getMonthKeyFromDate(item.date);
-        if (mk) monthSet.add(mk);
-      });
-
-      const sortedMonths = Array.from(monthSet).sort((a, b) => b.localeCompare(a));
-
-      select.innerHTML = `<option value="ALL">ทุกเดือน (All Months)</option>`;
-      sortedMonths.forEach(mk => {
-        const option = document.createElement('option');
-        option.value = mk;
-        option.textContent = formatThaiMonthLabel(mk);
-        select.appendChild(option);
-      });
-
-      if (prevSelected && (prevSelected === 'ALL' || monthSet.has(prevSelected))) {
-        select.value = prevSelected;
-        selectedMonth = prevSelected;
-      } else {
-        select.value = 'ALL';
-        selectedMonth = 'ALL';
-      }
-    }
-
-    function syncSortButtonUI() {
-      const iconEl = document.getElementById('sort-date-icon');
-      const labelEl = document.getElementById('sort-date-label');
-      if (!iconEl || !labelEl) return;
-
-      if (dateSortDirection === 'desc') {
-        iconEl.className = 'bi bi-sort-down';
-        labelEl.textContent = 'วันที่: ล่าสุด → เก่าสุด';
-      } else {
-        iconEl.className = 'bi bi-sort-up';
-        labelEl.textContent = 'วันที่: เก่าสุด → ล่าสุด';
-      }
-    }
-
-    function sortItemsByDate(items, direction = dateSortDirection) {
-      return [...(items || [])].sort((a, b) => {
-        const scoreA = getDateTimeSortScore(a.date, a.time);
-        const scoreB = getDateTimeSortScore(b.date, b.time);
-        return direction === 'asc' ? scoreA - scoreB : scoreB - scoreA;
-      });
-    }
-
-    function filterByMonth(monthKey) {
-      selectedMonth = monthKey || 'ALL';
-      currentFilterDate = null;
-
-      const baseList = allItemsData.length > 0 ? allItemsData : currentData;
-      const filtered = selectedMonth === 'ALL'
-        ? [...baseList]
-        : baseList.filter(item => getMonthKeyFromDate(item.date) === selectedMonth);
-
-      currentData = sortItemsByDate(filtered, dateSortDirection);
-      renderTableWithData(currentData);
-    }
-
-    function toggleDateSortOrder() {
-      dateSortDirection = dateSortDirection === 'desc' ? 'asc' : 'desc';
-      syncSortButtonUI();
-
-      currentData = sortItemsByDate(currentData, dateSortDirection);
-      renderTableWithData(currentData);
-
-      if (dataTable) {
-        dataTable.order([[1, dateSortDirection], [2, dateSortDirection]]).draw();
-      }
-    }
-
-    // อัพเดทตัวเลข KPI สรุปภาพรวม
-    function updateKpiSummary(items) {
-      const list = Array.isArray(items) ? items : [];
-      const total = list.length;
-      const done = list.filter(i => Boolean(i.checked)).length;
-      const pending = total - done;
-      const high = list.filter(i => i.priority === 'High').length;
-
-      document.getElementById('task-count').textContent = total;
-      document.getElementById('kpi-total').textContent = total;
-      document.getElementById('kpi-done').textContent = done;
-      document.getElementById('kpi-pending').textContent = pending;
-      document.getElementById('kpi-high').textContent = high;
-    }
-
-    // Map priority เต็ม → ย่อ (สำหรับบันทึกใน F)
-    function mapPriorityToAbbrev(priority) {
-      switch (priority) {
-        case 'High': return 'High';
-        case 'Medium': return 'Medium';
-        case 'Low': return 'Low';
-        default: return 'Medium';
-      }
-    }
-
-    // Map priority ย่อ → เต็ม (สำหรับ return ให้ frontend)
-    function mapAbbrevToPriority(abbrev) {
-      switch (abbrev) {
-        case 'High': return 'High';
-        case 'Medium': return 'Medium';
-        case 'Low': return 'Low';
-        default: return 'Medium';
-      }
-    }
-
-    // แก้ไขฟังก์ชัน createChildRowContent
-    function createChildRowContent(item) {
-      return `
-        <div class="child-row-content">
-          <div class="child-row-item">
-            <span class="child-row-label">ภาระงาน:</span>
-            <span class="child-row-value" style="text-align: left; margin-left: 10px; white-space: pre-line;">
-              ${formatRawActivityText(item.name)}
-            </span>
-          </div>
-          <div class="child-row-item">
-            <span class="child-row-label">สถานะ:</span>
-            <span class="child-row-value">
-              <span class="status-badge ${item.checked ? 'status-yes' : 'status-no'}"
-                    onclick="toggleStatus('${item.id}', ${!item.checked})"
-                    data-id="${item.id}"
-                    data-status="${!item.checked}">
-                ${item.checked ? 'YES' : 'NO'}
-              </span>
-            </span>
-          </div>
-          <div class="child-row-item">
-            <span class="child-row-label">ความสำคัญ:</span>
-            <span class="child-row-value">
-              <span class="priority-badge priority-${getPriorityClass(item.priority)}">
-                ${item.priority}
-              </span>
-            </span>
-          </div>
-          <div class="child-row-item">
-            <span class="child-row-label">ไฟล์:</span>
-            <span class="child-row-value">
-              ${item.note ? `<a href="${item.note}" target="_blank" class="action-btn file-btn"><i class="bi bi-paperclip"></i></a>` : 'ไม่มีไฟล์'}
-            </span>
-          </div>
-          <div class="child-actions">
-            <a href="#" class="action-btn edit-btn"
-               onclick="openEditModal('${item.id}')"
-               data-id="${item.id}"
-               title="แก้ไข">
-              <i class="bi bi-pencil"></i>
-            </a>
-            <a href="#" class="action-btn delete-btn"
-               onclick="deleteItem('${item.id}')"
-               data-id="${item.id}"
-               title="ลบ">
-              <i class="bi bi-trash"></i>
-            </a>
-          </div>
-        </div>
-      `;
-    }
-
-    // ฟังก์ชันอัพเดทปฏิทินให้แสดงจุดสีเขียวสำหรับวันที่มีข้อมูล
-    function updateCalendarWithData() {
-      setTimeout(() => {
-        const sourceList = allItemsData.length > 0 ? allItemsData : currentData;
-        if (sourceList && sourceList.length > 0) {
-          const datesWithData = sourceList.map(item => normalizeDateKey(item.date));
-          $("#calendar-filter").datepicker("refresh");
-          datesWithData.forEach(date => {
-            const dateObj = new Date(date);
-            const day = dateObj.getDate();
-            const datePicker = $("#calendar-filter").datepicker("widget");
-            datePicker.find('td a').each(function () {
-              if ($(this).text() == day) {
-                const cellDate = $(this).attr('href');
-                if (cellDate && cellDate.includes(date)) {
-                  $(this).parent().addClass('has-data');
-                }
-              }
-            });
-          });
-        }
-      }, 100);
-    }
-
-    // ฟังก์ชันสำหรับการทำงานของปฏิทิน
-    $(function () {
-      $("#calendar-filter").datepicker({
-        dateFormat: 'yy-mm-dd',
-        onSelect: function (dateText) {
-          filterByDate(dateText);
-        },
-        beforeShowDay: function (date) {
-          const dateString = $.datepicker.formatDate('yy-mm-dd', date);
-          const sourceList = allItemsData.length > 0 ? allItemsData : currentData;
-          const hasData = sourceList.some(item => normalizeDateKey(item.date) === dateString);
-          if (hasData) {
-            return [true, 'has-data', 'มีข้อมูล'];
-          } else {
-            return [true, '', ''];
-          }
-        },
-        onChangeMonthYear: function (year, month, inst) {
-          setTimeout(updateCalendarWithData, 100);
-        }
-      });
-    });
-
-    // ฟังก์ชันแสดง/ซ่อน Loading Spinner
-    function showLoading() {
-      document.getElementById('loading-spinner').style.display = 'block';
-      if (dataTable) {
-        $('#todoTable').hide();
-      }
-    }
-
-    function hideLoading() {
-      document.getElementById('loading-spinner').style.display = 'none';
-      $('#todoTable').show();
-    }
-
-    // ฟังก์ชันโหลดข้อมูลจาก Spreadsheet
-    function loadDataFromSpreadsheet() {
-      console.log("Loading data from spreadsheet...");
-      showLoading();
-      try {
-        google.script.run
-          .withSuccessHandler(function (items) {
-            allItemsData = (items || []).map(i => ({ ...i, date: normalizeDateKey(i.date) }));
-            populateMonthDropdown(allItemsData);
-            filterByMonth(selectedMonth);
-            updateCalendarWithData();
-            hideLoading();
-            isDataLoaded = true;
-          })
-          .withFailureHandler(function (error) {
-            console.error("Error loading data:", error);
-            hideLoading();
-            handleError(error);
-          })
-          .getAllItems();
-      } catch (e) {
-        console.error("Error calling Google Apps Script:", e);
-        hideLoading();
-        useSampleData();
-      }
-    }
-
-    // ฟังก์ชันจัดการข้อผิดพลาด
-    function handleError(error) {
-      console.error("Error loading data:", error);
-      Swal.fire({
-        icon: 'error',
-        title: 'เกิดข้อผิดพลาด',
-        text: 'ไม่สามารถโหลดข้อมูลจาก Spreadsheet ได้',
-        footer: 'กำลังใช้ข้อมูลตัวอย่างแทน'
-      });
-      useSampleData();
-    }
-
-    // ข้อมูลตัวอย่างหากไม่สามารถเชื่อมต่อกับ Spreadsheet ได้
-    function useSampleData() {
-      const sampleData = [
-        { id: "1", date: "2026-12-10", time: "06:20", name: "-นัดผู้สมัครเข้าเขียนใบสมัคร และสัมภาษณ์งาน -คุยรายละเอียดกับรถร่วม -สรรหาตามกลุ่มต่างๆ -จัดทำสัญญาจ้างพนักงาน สังกัดต่างๆที่เริ่มงาน", checked: true, priority: "Medium", note: "#" },
-        { id: "2", date: "2026-12-09", time: "06:20", name: "ลาป่วย", checked: true, priority: "Medium", note: "#" },
-        { id: "3", date: "2026-12-08", time: "06:20", name: "-นัดผู้สมัครเข้าสัมภาษณ์ และตรวจประวัติก่อนเริ่มงาน -โพสสรรหาตาม กลุ่มต่างๆ -จัดทำเอกสาร และสรุปรายงานประจำวัน", checked: true, priority: "Medium", note: "#" },
-        { id: "4", date: "2026-11-09", time: "18:25", name: "-อบรมประจำปี 2569 คปอ. -สรรหาพนักงาน ผ่านเว็บหางานและ facebook -จัดทำเอกสารใบสมัครและเอกสารอื่นๆ", checked: true, priority: "Medium", note: "#" },
-        { id: "5", date: "2026-11-08", time: "18:00", name: "Day off", checked: true, priority: "Medium", note: "" }
-      ];
-      allItemsData = sampleData;
-      populateMonthDropdown(allItemsData);
-      filterByMonth(selectedMonth);
-      updateCalendarWithData();
-      isDataLoaded = true;
-    }
-
-    // แปลงจาก ค.ศ. เป็น พ.ศ. แบบไทย
-    function formatThaiDate(dateStr) {
-      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-      const norm = normalizeDateKey(dateStr);
-      const parts = norm.split('-');
-      if (parts.length !== 3) return dateStr || '';
-      const day = parseInt(parts[2], 10);
-      const month = months[parseInt(parts[1], 10) - 1] || '';
-      const year = (parseInt(parts[0], 10) + 543) % 100;
-      return `${day} ${month} ${String(year).padStart(2, '0')}`;
-    }
-
-    // ให้แสดงวันปัจจุบันทุกครั้งเมื่อโหลดระบบ
-    function getCurrentDate() {
-      const today = new Date();
-      const year = today.getFullYear();
-      const month = String(today.getMonth() + 1).padStart(2, '0');
-      const day = String(today.getDate()).padStart(2, '0');
-      return `${year}-${month}-${day}`;
-    }
-
-    // ฟังก์ชันช่วยเหลือ
-    function getPriorityClass(priority) {
-      switch (priority) {
-        case 'High': return 'high';
-        case 'Medium': return 'medium';
-        case 'Low': return 'low';
-        default: return 'medium';
-      }
-    }
-
-    // แก้ไข renderTableWithData - ปรับ condition ไอคอนไฟล์ให้ชัดเจน และเรียงตามวันที่/เวลาจริง
-    function renderTableWithData(items) {
-      if (dataTable) {
-        dataTable.destroy();
-      }
-
-      const tbody = document.querySelector('.todo-items');
-      tbody.innerHTML = '';
-      updateKpiSummary(items);
-
-      const orderedItems = sortItemsByDate(items, dateSortDirection);
-
-      orderedItems.forEach(item => {
-        const tr = document.createElement('tr');
-        const hasFile = item.note && item.note.trim().length > 0 && item.note !== '';
-        const sortScore = getDateTimeSortScore(item.date, item.time);
-
-        tr.innerHTML = `
-          <td class="dtr-control"></td>
-          <td class="text-center" data-order="${sortScore}">${formatThaiDate(item.date)}</td>
-          <td class="text-center" data-order="${item.time || ''}">${item.time}</td>
-          <td style="word-wrap: break-word; white-space: pre-line;">${formatRawActivityText(item.name)}</td>
-          <td class="text-center">
-            <span class="status-badge ${item.checked ? 'status-yes' : 'status-no'}"
-                  onclick="toggleStatus('${item.id}', ${!item.checked})">
-              ${item.checked ? 'YES' : 'NO'}
-            </span>
-          </td>
-          <td class="text-center">
-            <span class="priority-badge priority-${getPriorityClass(item.priority)}">
-              ${item.priority}
-            </span>
-          </td>
-          <td class="text-center">
-            ${hasFile ? `<a href="${item.note}" target="_blank" class="action-btn file-btn" title="Open File"><i class="bi bi-paperclip"></i></a>` : '-'}
-          </td>
-          <td class="text-center">
-            <a href="#" class="action-btn edit-btn" onclick="openEditModal('${item.id}')" title="Edit">
-              <i class="bi bi-pencil"></i>
-            </a>
-          </td>
-          <td class="text-center">
-            <a href="#" class="action-btn delete-btn" onclick="deleteItem('${item.id}')" title="Delete">
-              <i class="bi bi-trash"></i>
-            </a>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      dataTable = $('#todoTable').DataTable({
-        pageLength: 9,
-        lengthMenu: [[9, 16, 25, 50, -1], [9, 16, 25, 50, "All"]],
-        language: {
-          search: "Search:",
-          lengthMenu: "Show _MENU_ entries",
-          info: "Show _START_ - _END_ of _TOTAL_ entries",
-          infoEmpty: "Show 0 - 0 of 0 entries",
-          infoFiltered: "(All Tasks _MAX_ entries)",
-          paginate: {
-            first: "First",
-            last: "Last",
-            next: "Next",
-            previous: "Previous"
-          },
-          emptyTable: "No tasks found"
-        },
-        responsive: false,
-        autoWidth: false,
-        scrollX: false,
-        columnDefs: [
-          {
-            className: 'dtr-control',
-            orderable: false,
-            targets: 0,
-            searchable: false,
-            width: '30px'
-          },
-          {
-            targets: 1,
-            width: '106px',
-            type: 'num'
-          },
-          {
-            targets: 2,
-            width: '86px'
-          },
-          {
-            targets: 3,
-            width: '50%',
-            className: 'task-column'
-          },
-          {
-            targets: [4, 5, 6, 7, 8],
-            orderable: false
-          }
-        ],
-        order: [[1, dateSortDirection], [2, dateSortDirection]],
-        drawCallback: function () {
-          $('#todoTable').css({
-            'width': '100%',
-            'table-layout': 'fixed'
-          });
-          $('#todoTable_wrapper').css('width', '100%');
-          forceColumnWidth();
-          attachChildRowEvents();
-          attachResponsiveControlEvents();
-        },
-        initComplete: function () {
-          $('#todoTable').css({
-            'width': '100%',
-            'table-layout': 'fixed'
-          });
-          $('#todoTable_wrapper').css('width', '100%');
-          forceColumnWidth();
-          attachResponsiveControlEvents();
-        }
-      });
-    }
-
-    // เพิ่มฟังก์ชันบังคับความกว้างคอลัมภ์
-    function forceColumnWidth() {
-      setTimeout(() => {
-        $('#todoTable th:nth-child(4), #todoTable td:nth-child(4)').css({
-          'width': '50%',
-          'min-width': '280px',
-          'max-width': '400px',
-          'word-wrap': 'break-word',
-          'white-space': 'pre-line',
-          'overflow-wrap': 'break-word'
-        });
-
-        $('#todoTable').css({
-          'table-layout': 'fixed',
-          'width': '100%'
-        });
-
-        if (dataTable) {
-          dataTable.columns.adjust();
-        }
-      }, 100);
-    }
-
-    // เพิ่มฟังก์ชันสำหรับ window resize
-    window.addEventListener('resize', function () {
-      if (dataTable) {
-        $('#todoTable').css('width', '100%');
-        $('#todoTable_wrapper').css('width', '100%');
-        dataTable.columns.adjust();
-
-        setTimeout(() => {
-          attachResponsiveControlEvents();
-        }, 100);
-      }
-    });
-
-    // ฟังก์ชันแยกสำหรับจัดการ event ใน child rows
-    function attachChildRowEvents() {
-      $('.child-row-content .status-badge').off('click');
-      $('.child-row-content .action-btn').off('click');
-
-      $('.child-row-content .status-badge').on('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const onclick = $(this).attr('onclick');
-        if (onclick) {
-          const match = onclick.match(/toggleStatus\('([^']+)', (true|false)\)/);
-          if (match) {
-            const id = match[1];
-            const newStatus = match[2] === 'true';
-            toggleStatus(id, newStatus);
+        function navigateNext() {
+          clearTimeout(redirectTimer);
+          clearInterval(countdownTimer);
+          const target = (nextPageUrl || '').trim();
+          if (!target) return;
+          try {
+            window.top.location.href = target;
+          } catch (e) {
+            window.location.href = target;
           }
         }
-      });
 
-      $('.child-row-content .edit-btn').on('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
+        window.showLoginSuccessAndNext = function (userName, targetUrl, seconds = 3) {
+          if (isVerifyShown) return;
+          isVerifyShown = true;
 
-        const onclick = $(this).attr('onclick');
-        if (onclick) {
-          const match = onclick.match(/openEditModal\('([^']+)'\)/);
-          if (match) {
-            const id = match[1];
-            openEditModal(id);
+          const overlay = document.getElementById('verify-success-overlay');
+          const userDisplay = document.getElementById('verify-user-display');
+          const countdownText = document.getElementById('verify-countdown-text');
+          const manualNext = document.getElementById('verify-manual-next');
+
+          const usernameInput = document.getElementById('username');
+          const resolvedUser = (userName || (usernameInput ? usernameInput.value.trim() : '') || '').trim();
+
+          nextPageUrl = targetUrl || '';
+          userDisplay.textContent = resolvedUser;
+
+          let leftSec = Math.max(1, Number(seconds) || 3);
+          countdownText.textContent = `กำลังเข้าสู่ระบบใน ${leftSec} วินาที...`;
+
+          if (manualNext) {
+            manualNext.onclick = function (e) {
+              e.preventDefault();
+              navigateNext();
+            };
           }
-        }
-      });
 
-      $('.child-row-content .delete-btn').on('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const onclick = $(this).attr('onclick');
-        if (onclick) {
-          const match = onclick.match(/deleteItem\('([^']+)'\)/);
-          if (match) {
-            const id = match[1];
-            deleteItem(id);
+          if (typeof Swal !== 'undefined' && Swal.isVisible()) {
+            Swal.close();
           }
-        }
-      });
 
-      $('.child-row-content .file-btn').on('click', function (e) {
-        e.stopPropagation();
-      });
-    }
+          clearTimeout(redirectTimer);
+          clearInterval(countdownTimer);
 
-    // แทนที่ฟังก์ชัน attachResponsiveControlEvents ด้วยเวอร์ชันนี้
-    function attachResponsiveControlEvents() {
-      $('#todoTable tbody').off('click', 'td.dtr-control');
-      $('#todoTable tbody').off('click', 'tr');
+          overlay.classList.add('show');
 
-      if (window.innerWidth <= 767) {
-        $('#todoTable tbody').on('click', 'td.dtr-control', function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-
-          const tr = $(this).closest('tr');
-          const row = dataTable.row(tr);
-
-          if (row.child.isShown()) {
-            row.child.hide();
-            tr.removeClass('parent');
-            $(this).removeClass('parent');
-          } else {
-            const rowIndex = row.index();
-            const item = currentData[rowIndex];
-            if (item) {
-              row.child(createChildRowContent(item)).show();
-              tr.addClass('parent');
-              $(this).addClass('parent');
-
-              setTimeout(() => {
-                attachChildRowEvents();
-              }, 100);
+          countdownTimer = setInterval(function () {
+            leftSec -= 1;
+            if (leftSec > 0) {
+              countdownText.textContent = `กำลังเข้าสู่ระบบใน ${leftSec} วินาที...`;
+            } else {
+              clearInterval(countdownTimer);
+              countdownText.textContent = 'กำลังเข้าสู่ระบบ...';
             }
-          }
-        });
-      }
-    }
+          }, 1000);
 
-    $(document).on('page.dt', '#todoTable', function () {
-      setTimeout(() => {
-        forceColumnWidth();
-        attachResponsiveControlEvents();
-      }, 100);
-    });
-
-    $(document).on('length.dt', '#todoTable', function () {
-      setTimeout(() => {
-        forceColumnWidth();
-        attachResponsiveControlEvents();
-      }, 100);
-    });
-
-    // ฟังก์ชันเปลี่ยนสถานะ (ปรับใหม่ให้รหัสป้องกันเมื่อ Yes → No)
-    function toggleStatus(id, newStatus) {
-      const item = currentData.find(item => item.id === id) || allItemsData.find(item => item.id === id);
-      if (!item) return;
-
-      if (item.checked && !newStatus) {
-        Swal.fire({
-          title: 'กรุณากรอกรหัสป้องกัน',
-          input: 'password',
-          inputLabel: 'รหัสป้องกัน: 1234',
-          inputPlaceholder: 'ใส่รหัสที่นี่',
-          showCancelButton: true,
-          confirmButtonText: 'ยืนยัน',
-          cancelButtonText: 'ยกเลิก',
-          allowOutsideClick: false,
-          preConfirm: (password) => {
-            if (!password || password !== '1234') {
-              Swal.showValidationMessage('รหัสไม่ถูกต้อง');
-              return false;
-            }
-            return true;
-          }
-        }).then((result) => {
-          if (result.isConfirmed) {
-            updateStatus(id, newStatus);
-          }
-        });
-      } else {
-        updateStatus(id, newStatus);
-      }
-    }
-
-    // ฟังก์ชันย่อยสำหรับอัพเดทสถานะ
-    function updateStatus(id, newStatus) {
-      try {
-        google.script.run
-          .withSuccessHandler(function () {
-            const itemIndex = currentData.findIndex(item => item.id === id);
-            if (itemIndex !== -1) {
-              currentData[itemIndex].checked = newStatus;
-            }
-            const allIndex = allItemsData.findIndex(item => item.id === id);
-            if (allIndex !== -1) {
-              allItemsData[allIndex].checked = newStatus;
-            }
-            renderTableWithData(currentData);
-            Swal.fire({
-              icon: 'success',
-              title: 'Status Updated',
-              text: 'The task status has been updated.',
-              showConfirmButton: false,
-              timer: 1500
-            });
-          })
-          .withFailureHandler(function (error) {
-            console.error("Error updating status:", error);
-            Swal.fire({
-              icon: 'error',
-              title: 'Status Update Failed',
-              text: 'Unable to update status: ' + (error.message || error)
-            });
-          })
-          .updateItemStatus(id, newStatus);
-      } catch (e) {
-        console.error("Error calling Google Apps Script:", e);
-        Swal.fire({
-          icon: 'error',
-          title: 'Connection Error',
-          text: 'Unable to connect to the server. Please try again.'
-        });
-      }
-    }
-
-    let currentFilterDate = null;
-
-    function filterByDate(date) {
-      console.log("Filtering by date:", date);
-      currentFilterDate = date;
-      showLoading();
-      try {
-        google.script.run
-          .withSuccessHandler(function (items) {
-            currentData = sortItemsByDate(items || [], dateSortDirection);
-            renderTableWithData(currentData);
-            hideLoading();
-          })
-          .withFailureHandler(function (error) {
-            console.error("Error filtering data:", error);
-            hideLoading();
-            handleError(error);
-          })
-          .getItemsByDate(date);
-      } catch (e) {
-        console.error("Error filtering data:", e);
-        hideLoading();
-        const sourceList = allItemsData.length > 0 ? allItemsData : currentData;
-        const filteredData = sortItemsByDate(
-          sourceList.filter(item => normalizeDateKey(item.date) === date),
-          dateSortDirection
-        );
-        renderTableWithData(filteredData);
-      }
-    }
-
-    function renderTable() {
-      currentFilterDate = null;
-      selectedMonth = 'ALL';
-      const monthSelect = document.getElementById('month-filter');
-      if (monthSelect) monthSelect.value = 'ALL';
-      loadDataFromSpreadsheet();
-    }
-
-    function addItem() {
-      const name = document.getElementById('todo-name').value;
-      const date = document.getElementById('todo-date').value;
-      const time = document.getElementById('todo-time').value;
-      const priority = document.getElementById('todo-priority').value;
-      const fileInput = document.getElementById('todo-file');
-
-      if (!name.trim() || !date || !time) {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Incomplete Information',
-          text: 'Please enter the date, time, and task details.'
-        });
-        return;
-      }
-
-      const newItem = {
-        date: date,
-        time: time,
-        name: name,
-        checked: false,
-        priority: priority,
-        note: "",
-        fileData: null,
-        fileName: null
-      };
-
-      Swal.fire({
-        title: 'Saving data...',
-        allowOutsideClick: false,
-        didOpen: () => {
-          Swal.showLoading();
-        }
-      });
-
-      if (fileInput.files.length > 0) {
-        const file = fileInput.files[0];
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          newItem.fileData = e.target.result;
-          newItem.fileName = file.name;
-          saveItemToSpreadsheet(newItem);
+          redirectTimer = setTimeout(navigateNext, leftSec * 1000);
         };
-        reader.readAsDataURL(file);
-      } else {
-        saveItemToSpreadsheet(newItem);
-      }
-    }
 
-    function saveItemToSpreadsheet(item) {
-      try {
-        google.script.run
-          .withSuccessHandler(function (savedItem) {
-            const normalizedItem = { ...savedItem, date: normalizeDateKey(savedItem.date || item.date) };
-            allItemsData.push(normalizedItem);
-            populateMonthDropdown(allItemsData);
-            filterByMonth(selectedMonth);
-            updateCalendarWithData();
+        window.checkLogin = function () {
+          const user = (document.getElementById('username').value || '').trim();
+          const pwd = (document.getElementById('password').value || '').trim();
 
-            document.getElementById('todo-name').value = '';
-            document.getElementById('todo-file').value = '';
-            document.getElementById('file-name').textContent = 'ไม่ได้เลือกไฟล์ (No file selected)';
+          if (!user || !pwd) {
             Swal.fire({
-              icon: 'success',
-              title: 'Saved Successfully',
-              text: 'The task has been added.',
-              showConfirmButton: false,
-              timer: 1500
+              icon: 'warning',
+              title: 'ข้อมูลไม่ครบถ้วน',
+              text: 'กรุณากรอก Username และ Password'
             });
-          })
-          .withFailureHandler(function (error) {
-            console.error("Error saving item:", error);
-            Swal.fire({
-              icon: 'error',
-              title: 'Save Failed',
-              text: 'Unable to save data: ' + (error.message || error)
-            });
-          })
-          .saveToSpreadsheet({
-            date: item.date,
-            time: item.time,
-            name: item.name,
-            checked: item.checked,
-            priority: item.priority,
-            note: item.note,
-            fileData: item.fileData,
-            fileName: item.fileName
-          });
-      } catch (e) {
-        console.error("Error calling Google Apps Script:", e);
-        Swal.fire({
-          icon: 'error',
-          title: 'Connection Error',
-          text: 'Unable to connect to the server. Please try again.'
-        });
-      }
-    }
+            return false;
+          }
 
-    function openEditModal(id) {
-      const item = currentData.find(item => item.id === id) || allItemsData.find(item => item.id === id);
-      if (item) {
-        document.getElementById('edit-id').value = item.id;
-        document.getElementById('edit-date').value = normalizeDateKey(item.date);
-        document.getElementById('edit-time').value = item.time;
-        document.getElementById('edit-name').value = item.name;
-        document.getElementById('edit-priority').value = item.priority;
-        document.getElementById('edit-file').value = '';
-        document.getElementById('edit-file-name').textContent = item.note ? 'Attachment exists' : 'ไม่ได้เลือกไฟล์ (No file selected)';
-
-        const editModal = new bootstrap.Modal(document.getElementById('editModal'), { keyboard: false });
-        editModal.show();
-
-        setTimeout(() => {
-          document.getElementById('edit-date').focus();
-        }, 300);
-      } else {
-        try {
-          google.script.run
-            .withSuccessHandler(function (serverItem) {
-              document.getElementById('edit-id').value = serverItem.id;
-              document.getElementById('edit-date').value = normalizeDateKey(serverItem.date);
-              document.getElementById('edit-time').value = serverItem.time;
-              document.getElementById('edit-name').value = serverItem.name;
-              document.getElementById('edit-priority').value = serverItem.priority;
-              document.getElementById('edit-file').value = '';
-              document.getElementById('edit-file-name').textContent = serverItem.note ? 'Attachment exists' : 'ไม่ได้เลือกไฟล์ (No file selected)';
-
-              const editModal = new bootstrap.Modal(document.getElementById('editModal'), { keyboard: false });
-              editModal.show();
-
-              setTimeout(() => {
-                document.getElementById('edit-date').focus();
-              }, 300);
-            })
-            .withFailureHandler(function (error) {
-              console.error("Error getting item:", error);
-              Swal.fire({
-                icon: 'error',
-                title: 'เกิดข้อผิดพลาด',
-                text: 'ไม่สามารถโหลดข้อมูลได้ กรุณาลองใหม่ในภายหลัง: ' + (error.message || error)
-              });
-            })
-            .getItemById(id);
-        } catch (e) {
-          console.error("Error calling Google Apps Script:", e);
           Swal.fire({
-            icon: 'error',
-            title: 'เกิดข้อผิดพลาด',
-            text: 'ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้'
-          });
-        }
-      }
-    }
-
-    function saveModalItem() {
-      const id = document.getElementById('edit-id').value;
-      const date = document.getElementById('edit-date').value;
-      const time = document.getElementById('edit-time').value;
-      const name = document.getElementById('edit-name').value;
-      const priority = document.getElementById('edit-priority').value;
-      const fileInput = document.getElementById('edit-file');
-
-      if (!name.trim() || !date || !time) {
-        Swal.fire({
-          icon: 'warning',
-          title: 'ข้อมูลไม่ครบถ้วน',
-          text: 'กรุณากรอกข้อมูลให้ครบถ้วนก่อนบันทึก'
-        });
-        return;
-      }
-
-      const originalItem = currentData.find(item => item.id === id) || allItemsData.find(item => item.id === id);
-
-      const updatedItem = {
-        id: id,
-        date: date,
-        time: time,
-        name: name,
-        checked: originalItem ? originalItem.checked : false,
-        priority: priority,
-        note: originalItem ? originalItem.note : '',
-        fileData: null,
-        fileName: null
-      };
-
-      Swal.fire({
-        title: 'Updating data...',
-        allowOutsideClick: false,
-        didOpen: () => {
-          Swal.showLoading();
-        }
-      });
-
-      if (fileInput.files.length > 0) {
-        const file = fileInput.files[0];
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          updatedItem.fileData = e.target.result;
-          updatedItem.fileName = file.name;
-          updateItemInSpreadsheet(updatedItem);
-        };
-        reader.readAsDataURL(file);
-      } else {
-        updateItemInSpreadsheet(updatedItem);
-      }
-    }
-
-    function updateItemInSpreadsheet(item) {
-      try {
-        google.script.run
-          .withSuccessHandler(function (updatedItem) {
-            const editModal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
-            if (editModal) editModal.hide();
-
-            const normalizedUpdated = { ...updatedItem, date: normalizeDateKey(updatedItem.date || item.date) };
-            const allIndex = allItemsData.findIndex(i => i.id === normalizedUpdated.id);
-            if (allIndex !== -1) {
-              allItemsData[allIndex] = normalizedUpdated;
-            }
-
-            populateMonthDropdown(allItemsData);
-            filterByMonth(selectedMonth);
-            updateCalendarWithData();
-
-            Swal.fire({
-              icon: 'success',
-              title: 'Updated Successfully',
-              text: 'The task has been updated.',
-              showConfirmButton: false,
-              timer: 1500
-            });
-          })
-          .withFailureHandler(function (error) {
-            console.error("Error updating item:", error);
-            Swal.fire({
-              icon: 'error',
-              title: 'Update Failed',
-              text: 'Unable to update data: ' + (error.message || error)
-            });
-          })
-          .updateItem({
-            id: item.id,
-            date: item.date,
-            time: item.time,
-            name: item.name,
-            checked: item.checked,
-            priority: item.priority,
-            note: item.note,
-            fileData: item.fileData,
-            fileName: item.fileName
-          });
-      } catch (e) {
-        console.error("Error calling Google Apps Script:", e);
-        Swal.fire({
-          icon: 'error',
-          title: 'Connection Error',
-          text: 'Unable to connect to the server. Please try again.'
-        });
-      }
-    }
-
-    function deleteItem(id) {
-      console.log("Deleting ID:", id);
-      Swal.fire({
-        title: 'Delete Task?',
-        text: "This action cannot be undone. The task will be permanently deleted.",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#c92a2a',
-        cancelButtonColor: '#5a687a',
-        confirmButtonText: 'Delete',
-        cancelButtonText: 'Cancel'
-      }).then((result) => {
-        if (result.isConfirmed) {
-          Swal.fire({
-            title: 'Deleting...',
+            title: 'Verifying...',
             allowOutsideClick: false,
             didOpen: () => {
               Swal.showLoading();
             }
           });
-          try {
-            google.script.run
-              .withSuccessHandler(function () {
-                allItemsData = allItemsData.filter(item => item.id !== id);
-                currentData = currentData.filter(item => item.id !== id);
-                populateMonthDropdown(allItemsData);
-                if (currentFilterDate) {
-                  filterByDate(currentFilterDate);
-                } else {
-                  filterByMonth(selectedMonth);
-                }
-                updateCalendarWithData();
-                Swal.fire({
-                  icon: 'success',
-                  title: 'Deleted Successfully',
-                  text: 'The task has been deleted.',
-                  showConfirmButton: false,
-                  timer: 1500
-                });
-              })
-              .withFailureHandler(function (error) {
-                console.error("Error deleting item ID", id, ":", error);
+
+          google.script.run
+            .withSuccessHandler(function (user_info) {
+              if (!user_info || user_info === 'null' || !Array.isArray(user_info)) {
                 Swal.fire({
                   icon: 'error',
-                  title: 'Delete Failed',
-                  text: 'Unable to delete task: ' + (error.message || error) + ' (ID: ' + id + ')'
+                  title: 'เข้าสู่ระบบไม่สำเร็จ',
+                  text: 'Username หรือ Password ไม่ถูกต้อง'
                 });
-              })
-              .deleteItemFromSheet(id);
-          } catch (e) {
-            console.error("Error calling Google Apps Script:", e);
-            Swal.fire({
-              icon: 'error',
-              title: 'Connection Error',
-              text: 'Unable to connect to the server. Please try again.'
-            });
-          }
-        }
-      });
-    }
+                return;
+              }
 
-    function updateFileName() {
-      const fileInput = document.getElementById('todo-file');
-      const fileName = document.getElementById('file-name');
+              const rowUser = String(user_info[0] || '').trim();
+              const rowStatus = String(user_info[2] || '').trim();
+              const rowLink = String(user_info[3] || '').trim();
 
-      if (fileInput.files.length > 0) {
-        fileName.textContent = fileInput.files[0].name;
-      } else {
-        fileName.textContent = 'No file selected';
-      }
-    }
+              if (rowStatus && rowStatus.toLowerCase() !== 'normal') {
+                Swal.fire({
+                  icon: 'warning',
+                  title: 'ไม่สามารถเข้าใช้งานได้',
+                  text: 'สถานะบัญชีของคุณคือ: ' + rowStatus
+                });
+                return;
+              }
 
-    function updateEditFileName() {
-      const fileInput = document.getElementById('edit-file');
-      const fileName = document.getElementById('edit-file-name');
+              if (!rowLink) {
+                Swal.fire({
+                  icon: 'error',
+                  title: 'ไม่พบลิงก์ปลายทาง',
+                  text: 'กรุณาติดต่อผู้ดูแลระบบเพื่อตั้งค่า URL ในระบบ'
+                });
+                return;
+              }
 
-      if (fileInput.files.length > 0) {
-        fileName.textContent = fileInput.files[0].name;
-      } else {
-        fileName.textContent = 'No file selected';
-      }
-    }
+              window.showLoginSuccessAndNext(rowUser, rowLink, 3);
+            })
+            .withFailureHandler(function (err) {
+              Swal.fire({
+                icon: 'error',
+                title: 'เกิดข้อผิดพลาด',
+                text: 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้: ' + (err.message || err)
+              });
+            })
+            .checkLogin(user, pwd);
 
-    function setCurrentDate() {
-      const today = new Date();
-      const formattedDate = today.toISOString().split('T')[0];
-      document.getElementById('todo-date').value = formattedDate;
+          return false;
+        };
+      })();
+    </script>
 
-      const currentTime = today.toTimeString().slice(0, 5);
-      document.getElementById('todo-time').value = currentTime;
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-      setCurrentDate();
-      syncSortButtonUI();
-      loadDataFromSpreadsheet();
-      console.log("Application initialized successfully");
-
-      const editModalEl = document.getElementById('editModal');
-      if (editModalEl) {
-        $(document).on('click', '#save-modal-btn', function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          saveModalItem();
-        });
-
-        editModalEl.addEventListener('shown.bs.modal', function () {
-          document.getElementById('edit-date').focus();
-          document.body.removeAttribute('inert');
-        });
-
-        editModalEl.addEventListener('hidden.bs.modal', function () {
-          const focusedElement = document.activeElement;
-          if (focusedElement && editModalEl.contains(focusedElement)) {
-            focusedElement.blur();
-          }
-          document.body.focus();
-
-          setTimeout(() => {
-            $('.modal-backdrop').remove();
-            $('body').removeClass('modal-open');
-            $('body').css('padding-right', '0px');
-          }, 150);
-
-          const backdropCheck = setInterval(() => {
-            if ($('.modal-backdrop').length === 0) {
-              clearInterval(backdropCheck);
-              return;
-            }
-            $('.modal-backdrop').remove();
-            $('body').removeClass('modal-open');
-          }, 500);
-          setTimeout(() => clearInterval(backdropCheck), 3000);
-        });
-
-        const closeBtn = editModalEl.querySelector('.btn-close');
-        if (closeBtn) {
-          closeBtn.addEventListener('click', function () {
-            this.blur();
-            const modalInstance = bootstrap.Modal.getInstance(editModalEl);
-            if (modalInstance) {
-              modalInstance.hide();
-            }
-          });
-        }
-
-        $(document).on('click', '.modal-backdrop', function (e) {
-          if (e.target === this) {
-            const modalInstance = bootstrap.Modal.getInstance(editModalEl);
-            if (modalInstance) {
-              modalInstance.hide();
-            }
-          }
-        });
-      }
-
-      const observer = new MutationObserver(function (mutations) {
-        mutations.forEach(function (mutation) {
-          if (mutation.type === 'childList' && mutation.target.id === 'todoTable') {
-            forceColumnWidth();
-          }
-        });
-      });
-
-      const table = document.getElementById('todoTable');
-      if (table) {
-        observer.observe(table, {
-          childList: true,
-          subtree: true
-        });
-      }
-    });
-
-    $(document).on('page.dt', '#todoTable', function () {
-      setTimeout(() => {
-        forceColumnWidth();
-        attachResponsiveControlEvents();
-      }, 100);
-    });
-
-    $(document).on('length.dt', '#todoTable', function () {
-      setTimeout(() => {
-        forceColumnWidth();
-        attachResponsiveControlEvents();
-      }, 100);
-    });
-
-    $(document).on('search.dt', '#todoTable', function () {
-      setTimeout(() => {
-        forceColumnWidth();
-      }, 100);
-    });
-  </script>
+  </body>
+  </html>
 </body>
 
 </html>
