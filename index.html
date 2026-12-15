@@ -342,7 +342,7 @@
   </div>
 
   <script>
-    // URL ของ Google Apps Script ที่เชื่อมต่อกับชีต 1Z4LuzKFh2wRvIEYlXDPlaEWSxR7a3H32YqkRJgVfwDQ
+    // URL ของ Google Apps Script Web App (ต้องตั้งสิทธิ์ Who has access = Anyone)
     const AUTH_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxMro9C_GSE1GP2w6hhJ5j5YLrT6NjbF4rL5AoaUY8SFKBRpx2nOw_hoN6Pwm4NoobL/exec';
 
     function myFunction() {
@@ -387,15 +387,20 @@
       });
 
       try {
-        const response = await fetch(AUTH_WEB_APP_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'login',
-            username: username,
-            password: password
-          })
+        // ใช้ GET request พร้อม query parameters เพื่อหลีกเลี่ยง CORS Preflight ของ Google Apps Script
+        const requestUrl = new URL(AUTH_WEB_APP_URL);
+        requestUrl.searchParams.set('action', 'login');
+        requestUrl.searchParams.set('username', username);
+        requestUrl.searchParams.set('password', password);
+
+        const response = await fetch(requestUrl.toString(), {
+          method: 'GET',
+          redirect: 'follow'
         });
+
+        if (!response.ok) {
+          throw new Error('HTTP Error ' + response.status);
+        }
 
         const resJson = await response.json();
         const result = resJson.data || {};
@@ -408,7 +413,6 @@
             timer: 1100,
             showConfirmButton: false
           }).then(() => {
-            // เปิดหน้าเว็บตามลิงก์ในคอลัมน์ D (Link to pag)
             window.location.href = result.redirectUrl;
           });
         } else {
@@ -419,10 +423,11 @@
           });
         }
       } catch (err) {
+        console.error('Login Fetch Error:', err);
         Swal.fire({
           icon: 'error',
           title: 'ไม่สามารถเชื่อมต่อระบบได้',
-          text: 'กรุณาตรวจสอบการตั้งค่า Deploy ของ Google Apps Script (สิทธิ์ Anyone)'
+          html: 'กรุณาตรวจสอบใน Google Apps Script ว่า:<br>1. วางโค้ด <b>doGet</b> และกด <b>New deployment</b> แล้ว<br>2. ตั้งค่า <b>Who has access</b> เป็น <b>Anyone (ทุกคน)</b>'
         });
       }
     }
