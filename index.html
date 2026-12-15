@@ -342,15 +342,8 @@
   </div>
 
   <script>
-    // =========================================================================
-    // ใส่ Web App URL ที่ได้จากการ Deploy Google Apps Script ตรงนี้
-    // =========================================================================
-    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxMro9C_GSE1GP2w6hhJ5j5YLrT6NjbF4rL5AoaUY8SFKBRpx2nOw_hoN6Pwm4NoobL/exec';
-
-    // หากล็อกอินค้างไว้แล้ว ให้เข้าหน้า dashboard.html ทันที
-    if (sessionStorage.getItem('bpt_user_logged_in') === 'true') {
-      window.location.href = 'dashboard.html';
-    }
+    // URL ของ Google Apps Script ที่เชื่อมต่อกับชีต 1Z4LuzKFh2wRvIEYlXDPlaEWSxR7a3H32YqkRJgVfwDQ
+    const AUTH_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxMro9C_GSE1GP2w6hhJ5j5YLrT6NjbF4rL5AoaUY8SFKBRpx2nOw_hoN6Pwm4NoobL/exec';
 
     function myFunction() {
       const x = document.getElementById("password");
@@ -379,7 +372,11 @@
       const password = document.getElementById('password').value.trim();
 
       if (!username || !password) {
-        Swal.fire({ icon: 'warning', title: 'กรุณากรอกข้อมูล', text: 'โปรดระบุ Username และ Password' });
+        Swal.fire({
+          icon: 'warning',
+          title: 'กรุณากรอกข้อมูล',
+          text: 'โปรดระบุ Username และ Password'
+        });
         return;
       }
 
@@ -390,20 +387,7 @@
       });
 
       try {
-        // กรณียังไม่ได้ตั้งค่า GAS_WEB_APP_URL ให้ทดสอบเข้าด้วยรหัสเริ่มต้นได้
-        if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
-          if ((username === '690137' || username.toLowerCase() === 'admin') && password === '1234') {
-            sessionStorage.setItem('bpt_user_logged_in', 'true');
-            sessionStorage.setItem('bpt_user_name', 'กวิสรา วงศ์วรกุลกิจ');
-            sessionStorage.setItem('bpt_emp_id', '690137');
-            window.location.href = 'dashboard.html';
-            return;
-          } else {
-            throw new Error('กรุณาใส่ Web App URL หรือใช้รหัสทดสอบ 690137 / 1234');
-          }
-        }
-
-        const response = await fetch(GAS_WEB_APP_URL, {
+        const response = await fetch(AUTH_WEB_APP_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
@@ -414,31 +398,31 @@
         });
 
         const resJson = await response.json();
-        if (resJson.status === 'success' && resJson.data && resJson.data.authenticated) {
-          sessionStorage.setItem('bpt_user_logged_in', 'true');
-          sessionStorage.setItem('bpt_user_name', resJson.data.fullName || 'กวิสรา วงศ์วรกุลกิจ');
-          sessionStorage.setItem('bpt_emp_id', resJson.data.empId || username);
+        const result = resJson.data || {};
 
+        if (resJson.status === 'success' && result.authenticated && result.redirectUrl) {
           Swal.fire({
             icon: 'success',
             title: 'เข้าสู่ระบบสำเร็จ',
-            timer: 1000,
+            text: `ยินดีต้อนรับคุณ ${result.username}`,
+            timer: 1100,
             showConfirmButton: false
           }).then(() => {
-            window.location.href = 'dashboard.html';
+            // เปิดหน้าเว็บตามลิงก์ในคอลัมน์ D (Link to pag)
+            window.location.href = result.redirectUrl;
           });
         } else {
           Swal.fire({
             icon: 'error',
             title: 'เข้าสู่ระบบไม่สำเร็จ',
-            text: (resJson.data && resJson.data.message) || resJson.message || 'Username หรือ Password ไม่ถูกต้อง'
+            text: result.message || resJson.message || 'Username หรือ Password ไม่ถูกต้อง'
           });
         }
       } catch (err) {
         Swal.fire({
           icon: 'error',
-          title: 'เกิดข้อผิดพลาด',
-          text: err.message || 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้'
+          title: 'ไม่สามารถเชื่อมต่อระบบได้',
+          text: 'กรุณาตรวจสอบการตั้งค่า Deploy ของ Google Apps Script (สิทธิ์ Anyone)'
         });
       }
     }
