@@ -1,365 +1,448 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 
 <head>
   <meta charset="UTF-8">
-  <link rel="apple-touch-icon" type="image/png"
-    href="https://cpwebassets.codepen.io/assets/favicon/apple-touch-icon-5ae1a0698dcc2402e9712f7d01ed509a57814f994c660df9f7a952f3060705ee.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee To-Do List System - บริษัท บุษย์พิณทอง จำกัด</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.all.min.js"></script>
   <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.12.4/dist/sweetalert2.min.css" rel="stylesheet">
 
-  <meta name="apple-mobile-web-app-title" content="CodePen">
-  <title>ระบบลงชื่อเข้าสอบประจำกลางภาคต้น 2567</title>
-  <link href="https://fonts.googleapis.com/css?family=Prompt" rel="stylesheet">
-
-  <?!=include ('css') ?>
-
   <style>
-    #verify-success-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(2px);
-      font-family: 'Prompt', sans-serif;
-      padding: 16px;
+    * {
+      padding: 0;
+      margin: 0;
+      color: #1a1f36;
+      box-sizing: border-box;
+      word-wrap: break-word;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
     }
 
-    #verify-success-overlay.show {
-      display: flex;
-      animation: verifyOverlayFadeIn 0.2s ease-out;
+    body {
+      min-height: 100%;
+      background-color: #ffffff;
     }
 
-    @keyframes verifyOverlayFadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .verify-card {
-      background: #ffffff;
-      width: 100%;
-      max-width: 430px;
-      border-radius: 8px;
-      padding: 34px 28px 28px;
+    h1 {
+      letter-spacing: -0.5px;
+      font-size: 24px;
       text-align: center;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
     }
 
-    .verify-check-ring {
-      width: 84px;
-      height: 84px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      border: 3px solid #bce3b0;
-      background: #f5fbf3;
+    a {
+      color: #0a2447;
+      text-decoration: unset;
+    }
+
+    .login-root {
+      background: #fff;
       display: flex;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .loginbackground {
+      min-height: 692px;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      top: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .flex-flex {
+      display: flex;
+    }
+
+    .align-center {
+      align-items: center;
+    }
+
+    .center-center {
       align-items: center;
       justify-content: center;
     }
 
-    .verify-check-mark {
-      width: 38px;
-      height: 20px;
-      border-left: 4px solid #88cb75;
-      border-bottom: 4px solid #88cb75;
-      transform: rotate(-45deg) translate(2px, -3px);
+    .box-root {
+      box-sizing: border-box;
     }
 
-    .verify-title-box {
+    .flex-direction--column {
+      flex-direction: column;
+    }
+
+    .loginbackground-gridContainer {
+      display: grid;
+      grid-template-columns: [start] 1fr [left-gutter] repeat(16, 86.6px) [left-gutter] 1fr [end];
+      grid-template-rows: [top] 1fr [top-gutter] repeat(8, 64px) [bottom-gutter] 1fr [bottom];
+      justify-content: center;
+      margin: 0 -2%;
+      transform: rotate(-12deg) skew(-12deg);
+    }
+
+    .box-divider--light-all-2 {
+      box-shadow: inset 0 0 0 2px #e3e8ee;
+    }
+
+    .box-background--blue {
+      background-color: #0b7d72;
+    }
+
+    .box-background--white {
+      background-color: #ffffff;
+    }
+
+    .box-background--blue800 {
+      background-color: #0a2447;
+    }
+
+    .box-background--gray100 {
+      background-color: #e3e8ee;
+    }
+
+    .box-background--cyan200 {
+      background-color: #7fd3ed;
+    }
+
+    .padding-top--64 { padding-top: 64px; }
+    .padding-top--24 { padding-top: 24px; }
+    .padding-top--48 { padding-top: 48px; }
+    .padding-bottom--24 { padding-bottom: 24px; }
+    .padding-horizontal--48 { padding: 40px 48px; }
+    .padding-bottom--15 { padding-bottom: 15px; }
+    .padding-top--14 { padding-top: 14px; }
+
+    .flex-justifyContent--center {
+      justify-content: center;
+    }
+
+    .formbg {
+      margin: 0px auto;
+      width: 100%;
+      max-width: 448px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: rgba(60, 66, 87, 0.12) 0px 7px 14px 0px, rgba(0, 0, 0, 0.12) 0px 3px 6px 0px;
+    }
+
+    span {
       display: block;
-      background: transparent;
-      color: #111827;
-      font-size: 27px;
-      font-weight: 700;
-      padding: 4px 0;
-      line-height: 1.25;
-      margin-bottom: 12px;
-    }
-
-    .verify-user-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: #e11d48;
-      margin-bottom: 14px;
-      min-height: 24px;
-    }
-
-    .verify-next-link {
-      display: inline-block;
-      color: #2563eb;
-      text-decoration: underline;
       font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      margin-bottom: 8px;
+      line-height: 24px;
     }
 
-    .verify-countdown-text {
+    label {
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      display: block;
+    }
+
+    .grid--50-50 {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      align-items: center;
+    }
+
+    .field input[type="text"],
+    .field input[type="password"] {
+      font-size: 16px;
+      line-height: 28px;
+      padding: 8px 16px;
+      width: 100%;
+      min-height: 44px;
+      border: unset;
+      border-radius: 6px;
+      outline-color: rgba(11, 125, 114, 0.5);
+      background-color: rgb(255, 255, 255);
+      box-shadow: rgba(60, 66, 87, 0.16) 0px 0px 0px 1px;
+    }
+
+    input[type="submit"] {
+      background: linear-gradient(135deg, #0a2447 0%, #0b7d72 100%);
+      box-shadow: rgba(10, 36, 71, 0.2) 0px 4px 10px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      width: 100%;
+      min-height: 46px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: filter 0.2s ease;
+    }
+
+    input[type="submit"]:hover {
+      filter: brightness(1.08);
+    }
+
+    .show-pass-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .show-pass-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .show-pass-row label {
+      margin: 0;
+      font-weight: 400;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    a.ssolink {
+      display: block;
+      text-align: center;
+      font-weight: 600;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .live-clock-box {
+      margin-top: 12px;
+      padding: 6px 12px;
+      background: #f4f7fa;
+      border-radius: 6px;
       font-size: 13px;
-      color: #6b7280;
+      color: #475569;
+      display: inline-block;
+    }
+
+    .footer-link span {
+      font-size: 13.5px;
+      text-align: center;
+      color: #64748b;
+    }
+
+    .listing a {
+      color: #697386;
+      font-weight: 500;
+      margin: 0 10px;
+    }
+
+    .animationRightLeft { animation: animationRightLeft 2s ease-in-out infinite; }
+    .animationLeftRight { animation: animationLeftRight 2s ease-in-out infinite; }
+    .tans3s { animation: animationLeftRight 3s ease-in-out infinite; }
+    .tans4s { animation: animationRightLeft 4s ease-in-out infinite; }
+
+    @keyframes animationLeftRight {
+      0% { transform: translateX(0px); }
+      50% { transform: translateX(1000px); }
+      100% { transform: translateX(0px); }
+    }
+
+    @keyframes animationRightLeft {
+      0% { transform: translateX(0px); }
+      50% { transform: translateX(-1000px); }
+      100% { transform: translateX(0px); }
+    }
+
+    @media (max-width: 520px) {
+      .padding-horizontal--48 { padding: 28px 24px; }
+      .formbg { max-width: 92%; }
     }
   </style>
 </head>
+
 <body translate="no">
-  <html>
-  <head>
-    <meta charset="utf-8">
-    <title>ระบบลงชื่อเข้าสอบประจำกลางภาคต้น</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
-  </head>
-  <body>
-    <div class="login-root">
-      <div class="box-root flex-flex flex-direction--column" style="min-height: 100vh;flex-grow: 1;">
-        <div class="loginbackground box-background--white padding-top--64">
-          <div class="loginbackground-gridContainer">
-            <div class="box-root flex-flex" style="grid-area: top / start / 8 / end;">
-              <div class="box-root"
-                style="background-image: linear-gradient(white 0%, rgb(247, 250, 252) 33%); flex-grow: 1;">
-              </div>
-            </div>
-            <div class="box-root flex-flex" style="grid-area: 4 / 2 / auto / 5;">
-              <div class="box-root box-divider--light-all-2 animationLeftRight tans3s" style="flex-grow: 1;"></div>
-            </div>
-            <div class="box-root flex-flex" style="grid-area: 6 / start / auto / 2;">
-              <div class="box-root box-background--blue800" style="flex-grow: 1;"></div>
-            </div>
-            <div class="box-root flex-flex" style="grid-area: 7 / start / auto / 4;">
-              <div class="box-root box-background--blue animationLeftRight" style="flex-grow: 1;"></div>
-            </div>
-            <div class="box-root flex-flex" style="grid-area: 8 / 4 / auto / 6;">
-              <div class="box-root box-background--gray100 animationLeftRight tans3s" style="flex-grow: 1;"></div>
-            </div>
-            <div class="box-root flex-flex" style="grid-area: 2 / 15 / auto / end;">
-              <div class="box-root box-background--cyan200 animationRightLeft tans4s" style="flex-grow: 1;"></div>
-            </div>
-            <div class="box-root flex-flex" style="grid-area: 3 / 14 / auto / end;">
-              <div class="box-root box-background--blue animationRightLeft" style="flex-grow: 1;"></div>
-            </div>
-            <div class="box-root flex-flex" style="grid-area: 4 / 17 / auto / 20;">
-              <div class="box-root box-background--gray100 animationRightLeft tans4s" style="flex-grow: 1;"></div>
-            </div>
-            <div class="box-root flex-flex" style="grid-area: 5 / 14 / auto / 17;">
-              <div class="box-root box-divider--light-all-2 animationRightLeft tans3s" style="flex-grow: 1;"></div>
-            </div>
+  <div class="login-root">
+    <div class="box-root flex-flex flex-direction--column" style="min-height: 100vh;flex-grow: 1;">
+      <div class="loginbackground box-background--white padding-top--64">
+        <div class="loginbackground-gridContainer">
+          <div class="box-root flex-flex" style="grid-area: top / start / 8 / end;">
+            <div class="box-root" style="background-image: linear-gradient(white 0%, rgb(247, 250, 252) 33%); flex-grow: 1;"></div>
+          </div>
+          <div class="box-root flex-flex" style="grid-area: 4 / 2 / auto / 5;">
+            <div class="box-root box-divider--light-all-2 animationLeftRight tans3s" style="flex-grow: 1;"></div>
+          </div>
+          <div class="box-root flex-flex" style="grid-area: 6 / start / auto / 2;">
+            <div class="box-root box-background--blue800" style="flex-grow: 1;"></div>
+          </div>
+          <div class="box-root flex-flex" style="grid-area: 7 / start / auto / 4;">
+            <div class="box-root box-background--blue animationLeftRight" style="flex-grow: 1;"></div>
+          </div>
+          <div class="box-root flex-flex" style="grid-area: 8 / 4 / auto / 6;">
+            <div class="box-root box-background--gray100 animationLeftRight tans3s" style="flex-grow: 1;"></div>
+          </div>
+          <div class="box-root flex-flex" style="grid-area: 2 / 15 / auto / end;">
+            <div class="box-root box-background--cyan200 animationRightLeft tans4s" style="flex-grow: 1;"></div>
+          </div>
+          <div class="box-root flex-flex" style="grid-area: 3 / 14 / auto / end;">
+            <div class="box-root box-background--blue animationRightLeft" style="flex-grow: 1;"></div>
+          </div>
+          <div class="box-root flex-flex" style="grid-area: 4 / 17 / auto / 20;">
+            <div class="box-root box-background--gray100 animationRightLeft tans4s" style="flex-grow: 1;"></div>
+          </div>
+          <div class="box-root flex-flex" style="grid-area: 5 / 14 / auto / 17;">
+            <div class="box-root box-divider--light-all-2 animationRightLeft tans3s" style="flex-grow: 1;"></div>
           </div>
         </div>
-        <div class="box-root padding-top--24 flex-flex flex-direction--column" style="flex-grow: 1; z-index: 9;">
-          <div class="box-root padding-top--48 padding-bottom--24 flex-flex flex-justifyContent--center">
-            <h1><a href="http://blog.stackfindover.com/" rel="dofollow">BUDHPINTONG COMPANY LIMITED</a></h1>
-          </div>
-          <div class="formbg-outer">
-            <div class="formbg">
-              <div class="formbg-inner padding-horizontal--48">
-                <div class="field">
-                  <center>
-                    <img src="https://s.imgz.io/2026/11/06/Logo4b0dff7fb809c65c.jpg" width="100">
-                    <a class="ssolink" href="#">บริษัท บุษย์พิณทอง จำกัด</br><font style="color:orange;">Employee To-Do List System</font></a>
-                  </center>
-                </div>               
-                </br>
-                <form id="stripe-login" onsubmit="event.preventDefault(); checkLogin();">
-                  <div class="field padding-bottom--24">
-                    <label for="email">Username</label>
-                    <input type="text" placeholder="" id="username">
-                  </div>
-                  <div class="field padding-bottom--24">
-                    <div class="grid--50-50">
-                      <label for="password">Password</label>
-                      <!-- <div class="reset-pass">
-                      <a href="#">Forgot your password?</a>
-                    </div> -->
-                    </div>
-                    <input type="password" placeholder="" id="password">
-                  </div>
-                  <div>
-                    <input type="checkbox" onclick="myFunction()"><label for="">Show Password</label>
-                  </div>
-                  <div class="field field-checkbox padding-bottom--24 flex-flex align-center">
-                    <!-- <label for="checkbox">
-                    <input type="checkbox" name="checkbox"> Stay signed in for a week
-                  </label> -->
-                  </div>
-                  <div class="field padding-bottom--24">
-                    <input type="submit" name="submit" value="Sign In">
-                  </div>
-                </form>
-                <div class="field">
-                  <center>
-                    <a class="ssolink">Forgot Password / Register: Contact Admin.</a>
-                    <?!=include ('clock') ?>
-                  </center>
+      </div>
+
+      <div class="box-root padding-top--24 flex-flex flex-direction--column" style="flex-grow: 1; z-index: 9;">
+        <div class="box-root padding-top--48 padding-bottom--24 flex-flex flex-justifyContent--center">
+          <h1><a href="https://www.budhpintong.com/" target="_blank" rel="noopener">BUDHPINTONG COMPANY LIMITED</a></h1>
+        </div>
+        <div class="formbg-outer">
+          <div class="formbg">
+            <div class="formbg-inner padding-horizontal--48">
+              <div class="field" style="text-align: center;">
+                <img src="https://s.imgz.io/2026/11/06/Logo4b0dff7fb809c65c.jpg" width="100" alt="BPT Logo" style="border-radius: 8px;">
+                <a class="ssolink" href="#">
+                  บริษัท บุษย์พิณทอง จำกัด<br>
+                  <span style="color: #d97706; font-weight: 600;">Employee To-Do List System</span>
+                </a>
+              </div>
+              <br>
+              <form id="stripe-login" onsubmit="checkLogin(event)">
+                <div class="field padding-bottom--24">
+                  <label for="username">Username</label>
+                  <input type="text" placeholder="ระบุรหัสพนักงานหรือชื่อผู้ใช้" id="username" required>
                 </div>
+                <div class="field padding-bottom--24">
+                  <div class="grid--50-50">
+                    <label for="password">Password</label>
+                  </div>
+                  <input type="password" placeholder="ระบุรหัสผ่าน" id="password" required>
+                </div>
+                <div class="show-pass-row">
+                  <input type="checkbox" id="show-pass-chk" onclick="myFunction()">
+                  <label for="show-pass-chk">Show Password</label>
+                </div>
+                <div class="field padding-bottom--24">
+                  <input type="submit" name="submit" value="Sign In">
+                </div>
+              </form>
+              <div class="field" style="text-align: center;">
+                <a class="ssolink" style="font-size: 13px; color: #64748b; font-weight: 400;">Forgot Password / Register: Contact Admin.</a>
+                <div class="live-clock-box" id="login-clock">กำลังโหลดเวลา...</div>
               </div>
             </div>
-            <div class="footer-link padding-top--24">
-              <span><a href="https://www.budhpintong.com/">บริษัท บุษย์พิณทอง จำกัด 129/3 หมู่ 1 ต.เหมือง อ.เมือง จ.ชลบุรี 20130</a></span>
-              <div class="listing padding-top--14 padding-bottom--24 flex-flex center-center">
-                <span><a href="#">Copyright © 2026. Contact: 080-4198239</span>
-              </div>
+          </div>
+
+          <div class="footer-link padding-top--24">
+            <span><a href="https://www.budhpintong.com/" target="_blank">บริษัท บุษย์พิณทอง จำกัด 129/3 หมู่ 1 ต.เหมือง อ.เมือง จ.ชลบุรี 20130</a></span>
+            <div class="listing padding-top--14 padding-bottom--24 flex-flex center-center">
+              <span><a href="#">Copyright © 2026. Contact: 080-4198239</a></span>
             </div>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- หน้าแจ้งเตือน Verification successful นับถอยหลัง 3 วินาที -->
-    <div id="verify-success-overlay" aria-live="polite">
-      <div class="verify-card">
-        <div class="verify-check-ring">
-          <div class="verify-check-mark"></div>
-        </div>
-        <div class="verify-title-box">Verification successful</div>
-        <div class="verify-user-name" id="verify-user-display"></div>
-        <a class="verify-next-link" id="verify-manual-next" href="javascript:void(0)">Log into the system</a>
-        <div class="verify-countdown-text" id="verify-countdown-text">กำลังเข้าสู่ระบบใน 3 วินาที...</div>
-      </div>
-    </div>
-    
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-   
-    <?!=include ('js') ?>
+  <script>
+    // =========================================================================
+    // ใส่ Web App URL ที่ได้จากการ Deploy Google Apps Script ตรงนี้
+    // =========================================================================
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxMro9C_GSE1GP2w6hhJ5j5YLrT6NjbF4rL5AoaUY8SFKBRpx2nOw_hoN6Pwm4NoobL/exec';
 
-    <script>
-      (function () {
-        let nextPageUrl = '';
-        let redirectTimer = null;
-        let countdownTimer = null;
-        let isVerifyShown = false;
+    // หากล็อกอินค้างไว้แล้ว ให้เข้าหน้า dashboard.html ทันที
+    if (sessionStorage.getItem('bpt_user_logged_in') === 'true') {
+      window.location.href = 'dashboard.html';
+    }
 
-        function navigateNext() {
-          clearTimeout(redirectTimer);
-          clearInterval(countdownTimer);
-          const target = (nextPageUrl || '').trim();
-          if (!target) return;
-          try {
-            window.top.location.href = target;
-          } catch (e) {
-            window.location.href = target;
+    function myFunction() {
+      const x = document.getElementById("password");
+      x.type = (x.type === "password") ? "text" : "password";
+    }
+
+    function updateLoginClock() {
+      const el = document.getElementById('login-clock');
+      if (!el) return;
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('th-TH', {
+        weekday: 'long', year: 'numeric', month: 'short', day: 'numeric'
+      });
+      const timeStr = now.toLocaleTimeString('th-TH', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      el.textContent = `${dateStr} • ${timeStr} น.`;
+    }
+    updateLoginClock();
+    setInterval(updateLoginClock, 1000);
+
+    async function checkLogin(event) {
+      if (event) event.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (!username || !password) {
+        Swal.fire({ icon: 'warning', title: 'กรุณากรอกข้อมูล', text: 'โปรดระบุ Username และ Password' });
+        return;
+      }
+
+      Swal.fire({
+        title: 'กำลังตรวจสอบสิทธิ์...',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+      });
+
+      try {
+        // กรณียังไม่ได้ตั้งค่า GAS_WEB_APP_URL ให้ทดสอบเข้าด้วยรหัสเริ่มต้นได้
+        if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('YOUR_GOOGLE_APPS_SCRIPT')) {
+          if ((username === '690137' || username.toLowerCase() === 'admin') && password === '1234') {
+            sessionStorage.setItem('bpt_user_logged_in', 'true');
+            sessionStorage.setItem('bpt_user_name', 'กวิสรา วงศ์วรกุลกิจ');
+            sessionStorage.setItem('bpt_emp_id', '690137');
+            window.location.href = 'dashboard.html';
+            return;
+          } else {
+            throw new Error('กรุณาใส่ Web App URL หรือใช้รหัสทดสอบ 690137 / 1234');
           }
         }
 
-        window.showLoginSuccessAndNext = function (userName, targetUrl, seconds = 3) {
-          if (isVerifyShown) return;
-          isVerifyShown = true;
+        const response = await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'login',
+            username: username,
+            password: password
+          })
+        });
 
-          const overlay = document.getElementById('verify-success-overlay');
-          const userDisplay = document.getElementById('verify-user-display');
-          const countdownText = document.getElementById('verify-countdown-text');
-          const manualNext = document.getElementById('verify-manual-next');
-
-          const usernameInput = document.getElementById('username');
-          const resolvedUser = (userName || (usernameInput ? usernameInput.value.trim() : '') || '').trim();
-
-          nextPageUrl = targetUrl || '';
-          userDisplay.textContent = resolvedUser;
-
-          let leftSec = Math.max(1, Number(seconds) || 3);
-          countdownText.textContent = `กำลังเข้าสู่ระบบใน ${leftSec} วินาที...`;
-
-          if (manualNext) {
-            manualNext.onclick = function (e) {
-              e.preventDefault();
-              navigateNext();
-            };
-          }
-
-          if (typeof Swal !== 'undefined' && Swal.isVisible()) {
-            Swal.close();
-          }
-
-          clearTimeout(redirectTimer);
-          clearInterval(countdownTimer);
-
-          overlay.classList.add('show');
-
-          countdownTimer = setInterval(function () {
-            leftSec -= 1;
-            if (leftSec > 0) {
-              countdownText.textContent = `กำลังเข้าสู่ระบบใน ${leftSec} วินาที...`;
-            } else {
-              clearInterval(countdownTimer);
-              countdownText.textContent = 'กำลังเข้าสู่ระบบ...';
-            }
-          }, 1000);
-
-          redirectTimer = setTimeout(navigateNext, leftSec * 1000);
-        };
-
-        window.checkLogin = function () {
-          const user = (document.getElementById('username').value || '').trim();
-          const pwd = (document.getElementById('password').value || '').trim();
-
-          if (!user || !pwd) {
-            Swal.fire({
-              icon: 'warning',
-              title: 'ข้อมูลไม่ครบถ้วน',
-              text: 'กรุณากรอก Username และ Password'
-            });
-            return false;
-          }
+        const resJson = await response.json();
+        if (resJson.status === 'success' && resJson.data && resJson.data.authenticated) {
+          sessionStorage.setItem('bpt_user_logged_in', 'true');
+          sessionStorage.setItem('bpt_user_name', resJson.data.fullName || 'กวิสรา วงศ์วรกุลกิจ');
+          sessionStorage.setItem('bpt_emp_id', resJson.data.empId || username);
 
           Swal.fire({
-            title: 'Verifying...',
-            allowOutsideClick: false,
-            didOpen: () => {
-              Swal.showLoading();
-            }
+            icon: 'success',
+            title: 'เข้าสู่ระบบสำเร็จ',
+            timer: 1000,
+            showConfirmButton: false
+          }).then(() => {
+            window.location.href = 'dashboard.html';
           });
-
-          google.script.run
-            .withSuccessHandler(function (user_info) {
-              if (!user_info || user_info === 'null' || !Array.isArray(user_info)) {
-                Swal.fire({
-                  icon: 'error',
-                  title: 'เข้าสู่ระบบไม่สำเร็จ',
-                  text: 'Username หรือ Password ไม่ถูกต้อง'
-                });
-                return;
-              }
-
-              const rowUser = String(user_info[0] || '').trim();
-              const rowStatus = String(user_info[2] || '').trim();
-              const rowLink = String(user_info[3] || '').trim();
-
-              if (rowStatus && rowStatus.toLowerCase() !== 'normal') {
-                Swal.fire({
-                  icon: 'warning',
-                  title: 'ไม่สามารถเข้าใช้งานได้',
-                  text: 'สถานะบัญชีของคุณคือ: ' + rowStatus
-                });
-                return;
-              }
-
-              if (!rowLink) {
-                Swal.fire({
-                  icon: 'error',
-                  title: 'ไม่พบลิงก์ปลายทาง',
-                  text: 'กรุณาติดต่อผู้ดูแลระบบเพื่อตั้งค่า URL ในระบบ'
-                });
-                return;
-              }
-
-              window.showLoginSuccessAndNext(rowUser, rowLink, 3);
-            })
-            .withFailureHandler(function (err) {
-              Swal.fire({
-                icon: 'error',
-                title: 'เกิดข้อผิดพลาด',
-                text: 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้: ' + (err.message || err)
-              });
-            })
-            .checkLogin(user, pwd);
-
-          return false;
-        };
-      })();
-    </script>
-
-  </body>
-  </html>
+        } else {
+          Swal.fire({
+            icon: 'error',
+            title: 'เข้าสู่ระบบไม่สำเร็จ',
+            text: (resJson.data && resJson.data.message) || resJson.message || 'Username หรือ Password ไม่ถูกต้อง'
+          });
+        }
+      } catch (err) {
+        Swal.fire({
+          icon: 'error',
+          title: 'เกิดข้อผิดพลาด',
+          text: err.message || 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้'
+        });
+      }
+    }
+  </script>
 </body>
 
 </html>
