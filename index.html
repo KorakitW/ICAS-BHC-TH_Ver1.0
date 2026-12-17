@@ -493,7 +493,7 @@ body.sidebar-collapsed .content{margin-left:0;width:100%}
 </form></div></div>
   <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="toast" class="toast fade hide"><div class="toast-body">เข้าสู่ระบบสำเร็จ</div></div></div>
   <script>
-const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzgPevKYhpLIm8Zni6Dh2hQhxim1R0mAhsnyUTOMo8gL5Zu07M4bQd66mphCy6Z9gQN/exec';
+const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbz_7jIU44cnl7c4fGNpu4dJkURt62vQAyslmVJYYlT868NmX9HBEhL3Hx0ToDjVJDV2Ew/exec';
 
 let TOKEN = localStorage.getItem('stock_token') || '';
 let EXPIRES_AT = Number(localStorage.getItem('stock_expires_at') || 0);
@@ -526,7 +526,7 @@ function forceInteger(el){ if(!el) return; el.value = String(el.value||'').repla
 function bindIntegerInputs(){ document.querySelectorAll('input[inputmode="numeric"], input[data-int="true"]').forEach(el=>['input','change','blur'].forEach(ev=>el.addEventListener(ev, ()=>forceInteger(el)))); }
 
 async function server(fn, ...args){
-  if(!GAS_API_URL || GAS_API_URL.includes('https://script.google.com/macros/s/AKfycbzgPevKYhpLIm8Zni6Dh2hQhxim1R0mAhsnyUTOMo8gL5Zu07M4bQd66mphCy6Z9gQN/exec')){
+  if(!GAS_API_URL || GAS_API_URL.includes('https://script.google.com/macros/s/AKfycbz_7jIU44cnl7c4fGNpu4dJkURt62vQAyslmVJYYlT868NmX9HBEhL3Hx0ToDjVJDV2Ew/exec')){
     throw new Error('กรุณาตั้งค่า GAS_API_URL ในไฟล์ index.html ก่อนใช้งาน');
   }
   const resp = await fetch(GAS_API_URL, {
