@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ระบบคลังวัสดุอุปกรณ์</title>
+  <title>ระบบควบคุมและตรวจสอบสินค้าคงคลัง</title>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
@@ -213,7 +213,7 @@ body.sidebar-collapsed .content{margin-left:0;width:100%}
     <div class="card-body p-4">
       <div class="text-center mb-4">
         <img src="https://s.imgz.io/2026/12/09/images22def8d1a32d3b1b.png" class="login-logo" alt="โลโก้">
-        <h4 class="mt-3 fw-bold">ระบบคลังวัสดุอุปกรณ์</h4>
+        <h4 class="mt-3 fw-bold">ระบบควบคุมและตรวจสอบสินค้าคงคลัง</h4>
         <p class="text-muted mb-0">เข้าสู่ระบบเพื่อใช้งาน</p>
       </div>
       <form id="loginForm">
@@ -248,7 +248,7 @@ body.sidebar-collapsed .content{margin-left:0;width:100%}
       <aside class="sidebar" id="sidebar">
         <div class="text-center mb-1"><img src="https://s.imgz.io/2026/12/09/images22def8d1a32d3b1b.png" class="sidebar-logo" alt="โลโก้"></div>
         <div class="org-name" id="orgName">สำนักงานสาธารณสุข</div>
-        <div class="brand"><i class="bi bi-box-seam"></i><span id="brandText">ระบบคลังวัสดุอุปกรณ์</span></div>
+        <div class="brand"><i class="bi bi-box-seam"></i><span id="brandText">ระบบควบคุมและตรวจสอบสินค้าคงคลัง</span></div>
         <div class="sessionbox"><i class="bi bi-clock"></i> เหลือเวลา <span id="sessionTimer">01:55</span></div>
         <nav class="menu">
           <a data-page="dashboard" class=""><i class="bi bi-speedometer2"></i> Dashboard</a>
@@ -275,7 +275,7 @@ body.sidebar-collapsed .content{margin-left:0;width:100%}
       <main class="content">
         <div class="topbar">
           <button class="btn sidebar-toggle-btn" onclick="toggleSidebar()" title="เปิด/ซ่อนเมนู"><i class="bi bi-list"></i></button>
-          <h5 class="m-0" id="appTitle"><i class="bi bi-layers-half me-2"></i>ระบบคลังวัสดุอุปกรณ์</h5>
+          <h5 class="m-0" id="appTitle"><i class="bi bi-layers-half me-2"></i>ระบบควบคุมและตรวจสอบสินค้าคงคลัง</h5>
           <button id="refreshBtn" class="btn btn-sm ms-auto" data-loading-text="กำลังรีเฟรช..." onclick="refreshCurrentPage()"><i class="bi bi-arrow-clockwise"></i> รีเฟรช</button>
         </div>
         <div class="alert d-none" id="lowStockAlert"></div>
@@ -498,7 +498,7 @@ const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbz_7jIU44cnl7c4fGNp
 let TOKEN = localStorage.getItem('stock_token') || '';
 let EXPIRES_AT = Number(localStorage.getItem('stock_expires_at') || 0);
 let SESSION_TIMER = null;
-let APP = {user:null, categories:[], items:[], departments:[], users:[], reportRows:[], requests:[], approvals:[], stockInHistory:[], settings:{app_name:'ระบบคลังวัสดุอุปกรณ์', organization_name:'สำนักงานสาธารณสุข'}, cache:{categoriesLoaded:false, itemsLoaded:false, departmentsLoaded:false, usersLoaded:false, dashboardLoaded:false, reportsLoaded:false, trackingLoaded:false, approvalsLoaded:false, stockInHistoryLoaded:false, settingsLoaded:false}};
+let APP = {user:null, categories:[], items:[], departments:[], users:[], reportRows:[], requests:[], approvals:[], stockInHistory:[], settings:{app_name:'ระบบควบคุมและตรวจสอบสินค้าคงคลัง', organization_name:'สำนักงานสาธารณสุข'}, cache:{categoriesLoaded:false, itemsLoaded:false, departmentsLoaded:false, usersLoaded:false, dashboardLoaded:false, reportsLoaded:false, trackingLoaded:false, approvalsLoaded:false, stockInHistoryLoaded:false, settingsLoaded:false}};
 const PAGE_SIZE = 10;
 const PAGE_STATE = {};
 let DASH_CHARTS = {};
@@ -629,7 +629,7 @@ async function loginSubmit(e){
     TOKEN=res.token; EXPIRES_AT=Number(res.expiresAt||0);
     localStorage.setItem('stock_token', TOKEN); localStorage.setItem('stock_expires_at', String(EXPIRES_AT));
     APP.user=res.user;
-    APP.settings=APP.settings||{app_name:'ระบบคลังวัสดุอุปกรณ์', organization_name:'สำนักงานสาธารณสุข'};
+    APP.settings=APP.settings||{app_name:'ระบบควบคุมและตรวจสอบสินค้าคงคลัง', organization_name:'สำนักงานสาธารณสุข'};
     showAppLoading('กำลังโหลดข้อมูล...');
     enterAppShell();
     toast('เข้าสู่ระบบสำเร็จ');
@@ -720,7 +720,7 @@ function updateUserUI(){
   applySettings();
 }
 function applySettings(){
-  const appName = APP.settings?.app_name || 'ระบบคลังวัสดุอุปกรณ์';
+  const appName = APP.settings?.app_name || 'ระบบควบคุมและตรวจสอบสินค้าคงคลัง';
   const org = APP.settings?.organization_name || 'สำนักงานสาธารณสุข';
   const brandEl=document.getElementById('brandText'); if(brandEl) brandEl.textContent=appName;
   const titleEl=document.getElementById('appTitle'); if(titleEl) titleEl.innerHTML='<i class="bi bi-layers-half me-2"></i>'+esc(appName);
@@ -940,7 +940,7 @@ async function refreshCurrentPage(){
   }catch(err){ toast(err.message || 'รีเฟรชไม่สำเร็จ'); }
   finally{ setLoading(btn,false); }
 }
-function showLoginView(){ TOKEN=''; EXPIRES_AT=0; localStorage.removeItem('stock_token'); localStorage.removeItem('stock_expires_at'); APP={user:null,categories:[],items:[],departments:[],users:[],reportRows:[],requests:[],approvals:[],stockInHistory:[],settings:{app_name:'ระบบคลังวัสดุอุปกรณ์', organization_name:'สำนักงานสาธารณสุข'},cache:{categoriesLoaded:false,itemsLoaded:false,departmentsLoaded:false,usersLoaded:false,dashboardLoaded:false,reportsLoaded:false,trackingLoaded:false,approvalsLoaded:false,stockInHistoryLoaded:false,settingsLoaded:false}}; if(SESSION_TIMER) clearInterval(SESSION_TIMER); bootView.classList.add('d-none'); appView.classList.add('d-none'); loginView.classList.remove('d-none'); loginPassword.value=''; document.querySelectorAll('main section').forEach(s=>s.classList.add('d-none')); document.getElementById('page-dashboard').classList.remove('d-none'); document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('active', a.dataset.page==='dashboard')); loadPublicDepartmentsForRegister(); }
+function showLoginView(){ TOKEN=''; EXPIRES_AT=0; localStorage.removeItem('stock_token'); localStorage.removeItem('stock_expires_at'); APP={user:null,categories:[],items:[],departments:[],users:[],reportRows:[],requests:[],approvals:[],stockInHistory:[],settings:{app_name:'ระบบควบคุมและตรวจสอบสินค้าคงคลัง', organization_name:'สำนักงานสาธารณสุข'},cache:{categoriesLoaded:false,itemsLoaded:false,departmentsLoaded:false,usersLoaded:false,dashboardLoaded:false,reportsLoaded:false,trackingLoaded:false,approvalsLoaded:false,stockInHistoryLoaded:false,settingsLoaded:false}}; if(SESSION_TIMER) clearInterval(SESSION_TIMER); bootView.classList.add('d-none'); appView.classList.add('d-none'); loginView.classList.remove('d-none'); loginPassword.value=''; document.querySelectorAll('main section').forEach(s=>s.classList.add('d-none')); document.getElementById('page-dashboard').classList.remove('d-none'); document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('active', a.dataset.page==='dashboard')); loadPublicDepartmentsForRegister(); }
 async function logoutApp(){
   showAppLoading('กำลังออกจากระบบ...');
   try{ await server('logout', TOKEN); }catch(e){}
